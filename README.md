@@ -174,6 +174,12 @@ cd app && npx expo start                   # i = iOS, a = Android, w = navigateu
 - Si le conteneur des fonctions n'a pas de réseau : `./scripts/dev-function.sh` (chat sur :8000) et
   `DENO_SERVE_ADDRESS=tcp:127.0.0.1:8001 ./scripts/dev-function.sh delete-account`, avec les URL de `app/.env.example`.
 - Sans `ANTHROPIC_API_KEY`, l'app marche en mode dégradé : message sûr + numéros d'aide du pays.
+- Modèles : **Claude Haiku 5.5** par défaut (le moins cher), **Claude Opus 5.5** dès qu'un signal de crise apparaît
+  (et pour les 3 messages suivants), ou si Haiku refuse de répondre. Surchargeables sans toucher au code :
+  `CHAT_MODEL` et `CRISIS_MODEL` dans `supabase/functions/.env`. L'historique envoyé est plafonné à ~20 000 caractères.
+- Coût réel : chaque réponse écrit une ligne `chat_usage` (modèle + nombre de tokens, **jamais de contenu ni d'identifiant**)
+  dans les journaux de la fonction, pour remplacer les estimations du calculateur par des mesures.
+- Tests unitaires sans clé ni réseau : `cd supabase/functions && deno test _shared/`
 - Après modification de `supabase/functions/_shared/crisis.ts` : `./scripts/sync-crisis.sh`.
 - Tests de bout en bout (auth, RLS, crise, limites, suppression) : `./scripts/test-local.sh`
 - Conversations types (sécurité des réponses de l'IA) : `./scripts/eval.sh` → rapport dans `evals/results/`.

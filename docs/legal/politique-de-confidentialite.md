@@ -39,7 +39,8 @@ Nous n'utilisons **aucun outil de publicité ni de mesure d'audience**, et nous 
 - Sur votre téléphone : la conversation reste en mémoire pendant que l'application est ouverte,
   puis disparaît. Elle n'est pas enregistrée sur l'appareil.
 - Sur nos serveurs (Supabase, hébergés dans l'Union européenne) : vos messages **transitent**
-  pour être transmis à l'IA, sans être enregistrés ni inscrits dans les journaux techniques.
+  pour être transmis à l'IA, sans être enregistrés ni inscrits dans les journaux techniques. Les journaux
+  ne contiennent que des compteurs anonymes (modèle utilisé, nombre de tokens), sans lien avec votre compte.
 - Chez **Anthropic** (fournisseur de l'IA Claude, États-Unis) : vos messages sont traités pour
   produire la réponse. [À COMPLÉTER : durée de conservation par Anthropic prévue au contrat API,
   et confirmation qu'ils ne servent pas à entraîner les modèles.] Ce transfert hors de l'UE est

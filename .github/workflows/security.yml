@@ -44,6 +44,15 @@ jobs:
       - name: Type-check des Edge Functions
         working-directory: supabase/functions
         run: deno check chat/index.ts delete-account/index.ts
+      - name: Tests unitaires (validation, coupe de l'historique, choix du modèle)
+        working-directory: supabase/functions
+        run: deno test _shared/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Type-check de l'app
+        working-directory: app
+        run: npm ci --ignore-scripts && npx tsc --noEmit
 
   npm-audit:
     runs-on: ubuntu-latest
