@@ -6,6 +6,24 @@
         "repo": "affaan-m/ECC",
         "ref": "v2.2.3"
       }
+    },
+    "karpathy-skills": {
+      "source": {
+        "source": "github",
+        "repo": "forrestchang/andrej-karpathy-skills"
+      }
+    },
+    "onewave-skills": {
+      "source": {
+        "source": "github",
+        "repo": "OneWave-AI/claude-skills"
+      }
+    },
+    "claude-code-plugins-plus": {
+      "source": {
+        "source": "github",
+        "repo": "jeremylongshore/claude-code-plugins-plus-skills"
+      }
     }
   },
   "enabledPlugins": {
