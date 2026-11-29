@@ -1,4 +1,12 @@
 {
+  "enabledPlugins": {
+    "ecc@ecc": true,
+    "ai-ml-engineering-pack@claude-code-plugins-plus": true,
+    "brand-strategy-framework@claude-code-plugins-plus": true,
+    "brand-forge@claude-code-plugins-plus": true,
+    "content-multiplier@claude-code-plugins-plus": true,
+    "publishing-skills@claude-code-plugins-plus": true
+  },
   "extraKnownMarketplaces": {
     "ecc": {
       "source": {
@@ -6,9 +14,24 @@
         "repo": "affaan-m/ECC",
         "ref": "v2.2.3"
       }
+    },
+    "karpathy-skills": {
+      "source": {
+        "source": "github",
+        "repo": "forrestchang/andrej-karpathy-skills"
+      }
+    },
+    "onewave-skills": {
+      "source": {
+        "source": "github",
+        "repo": "OneWave-AI/claude-skills"
+      }
+    },
+    "claude-code-plugins-plus": {
+      "source": {
+        "source": "github",
+        "repo": "jeremylongshore/claude-code-plugins-plus-skills"
+      }
     }
-  },
-  "enabledPlugins": {
-    "ecc@ecc": true
   }
 }
