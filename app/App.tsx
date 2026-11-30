@@ -1,5 +1,6 @@
 import { StatusBar } from "expo-status-bar";
 import { useFonts } from "expo-font";
+import * as SplashScreen from "expo-splash-screen";
 import { Fraunces_400Regular } from "@expo-google-fonts/fraunces/400Regular";
 import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
 import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
@@ -20,6 +21,9 @@ import { Backdrop, EmergencyPanel, Orb, PrimaryButton } from "./src/ui";
 import { Breathing } from "./src/screens/Breathing";
 
 const APP_NAME = "PsyGPT";
+
+// L'écran de démarrage (orbe) reste affiché jusqu'au chargement des polices.
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 type Screen = "loading" | "welcome" | "auth" | "reset" | "profile" | "chat" | "settings" | "offline";
 
@@ -69,6 +73,10 @@ export default function App() {
   }, [session?.user.id, loadProfile]);
 
   const inApp = !!session && !!profile?.onboarded_at && (screen === "chat" || screen === "settings");
+
+  useEffect(() => {
+    if (fontsLoaded || fontError) SplashScreen.hideAsync().catch(() => {});
+  }, [fontsLoaded, fontError]);
 
   if (!fontsLoaded && !fontError) return <View style={styles.root} />;
 
