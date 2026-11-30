@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View, type TextInputProps } from "react-native";
 import { redirectUrl, supabase } from "../supabase";
-import { styles } from "../theme";
-import { PrimaryButton, SecondaryButton, TextButton } from "../ui";
+import { useTheme } from "../theme";
+import { Card, FadeIn, PrimaryButton, SecondaryButton, TextButton } from "../ui";
 
 type Msg = { text: string; error?: boolean } | null;
 
@@ -21,22 +21,34 @@ function translateAuthError(msg: string): string {
   return "Une erreur est survenue. Réessaie dans un instant.";
 }
 
+/** Champ avec bordure d'accent quand il a le focus. */
+function Field(props: TextInputProps) {
+  const { styles, C } = useTheme();
+  const [focus, setFocus] = useState(false);
+  return (
+    <TextInput placeholderTextColor={C.muted} {...props} style={[styles.input, focus && styles.inputFocus, props.style]}
+      onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} />
+  );
+}
+
 function PasswordInput(props: { value: string; onChange: (v: string) => void; placeholder: string; newPassword?: boolean }) {
+  const { styles } = useTheme();
   const [visible, setVisible] = useState(false);
   return (
-    <View style={styles.passwordRow}>
-      <TextInput style={[styles.input, { flex: 1 }]} placeholder={props.placeholder} accessibilityLabel={props.placeholder}
+    <View style={styles.passwordWrap}>
+      <Field style={{ paddingRight: 96 }} placeholder={props.placeholder} accessibilityLabel={props.placeholder}
         secureTextEntry={!visible} autoCapitalize="none" autoComplete={props.newPassword ? "new-password" : "password"}
         value={props.value} onChangeText={props.onChange} />
       <Pressable accessibilityRole="button" accessibilityLabel={visible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
-        onPress={() => setVisible(!visible)} style={styles.headerLink}>
-        <Text style={styles.headerLinkText}>{visible ? "Masquer" : "Afficher"}</Text>
+        onPress={() => setVisible(!visible)} style={styles.peek}>
+        <Text style={styles.peekText}>{visible ? "Masquer" : "Afficher"}</Text>
       </Pressable>
     </View>
   );
 }
 
 export function Auth({ onBack }: { onBack: () => void }) {
+  const { styles } = useTheme();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -85,24 +97,33 @@ export function Auth({ onBack }: { onBack: () => void }) {
 
   return (
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title} accessibilityRole="header">Ton compte</Text>
-      <TextInput style={styles.input} placeholder="Email" accessibilityLabel="Email" autoCapitalize="none" keyboardType="email-address"
-        autoComplete="email" value={email} onChangeText={setEmail} />
-      <PasswordInput value={password} onChange={setPassword} placeholder="Mot de passe" />
-      <Text style={styles.small}>Pour un nouveau compte : 10 caractères minimum, avec majuscule, minuscule et chiffre.</Text>
-      {message && <Text style={message.error ? styles.error : styles.info} accessibilityLiveRegion="polite">{message.text}</Text>}
-      <PrimaryButton label="Se connecter" disabled={busy || !validEmail || !password} onPress={signIn} />
-      <SecondaryButton label="Créer un compte" disabled={busy || !validEmail || !password} onPress={signUp} />
+      <FadeIn style={{ gap: 8, paddingTop: 8 }}>
+        <Text style={styles.eyebrow}>Ton espace</Text>
+        <Text style={styles.title} accessibilityRole="header">Connexion ou inscription</Text>
+        <Text style={styles.small}>Un compte sert uniquement à protéger l'accès. Tes conversations ne sont jamais conservées.</Text>
+      </FadeIn>
+      <FadeIn delay={100}>
+        <Card>
+          <Field placeholder="Email" accessibilityLabel="Email" autoCapitalize="none" keyboardType="email-address"
+            autoComplete="email" value={email} onChangeText={setEmail} />
+          <PasswordInput value={password} onChange={setPassword} placeholder="Mot de passe" />
+          <Text style={styles.small}>Nouveau compte : 10 caractères minimum, avec majuscule, minuscule et chiffre.</Text>
+          {message && <Text style={message.error ? styles.error : styles.info} accessibilityLiveRegion="polite">{message.text}</Text>}
+          <PrimaryButton label="Se connecter" disabled={busy || !validEmail || !password} onPress={signIn} />
+          <SecondaryButton label="Créer un compte" disabled={busy || !validEmail || !password} onPress={signUp} />
+        </Card>
+      </FadeIn>
       {awaitingConfirmation && <TextButton label="Renvoyer l'email de confirmation" disabled={busy || !validEmail} onPress={resend} />}
       <TextButton label="Mot de passe oublié ?" disabled={busy || !validEmail} onPress={forgot} />
-      {!validEmail && <Text style={styles.small}>Saisis ton email pour activer les boutons.</Text>}
-      <TextButton label="Retour" onPress={onBack} />
+      {!validEmail && <Text style={[styles.small, { textAlign: "center" }]}>Saisis ton email pour activer les boutons.</Text>}
+      <TextButton label="← Retour" onPress={onBack} />
     </ScrollView>
   );
 }
 
 /** Ouvert depuis le lien « mot de passe oublié » (événement PASSWORD_RECOVERY). */
 export function ResetPassword({ onDone }: { onDone: () => void }) {
+  const { styles } = useTheme();
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<Msg>(null);
@@ -119,10 +140,12 @@ export function ResetPassword({ onDone }: { onDone: () => void }) {
   return (
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
       <Text style={styles.title} accessibilityRole="header">Nouveau mot de passe</Text>
-      <PasswordInput value={password} onChange={setPassword} placeholder="Nouveau mot de passe" newPassword />
-      <Text style={styles.small}>{problem && password ? `Il faut ${problem}.` : "10 caractères minimum, avec majuscule, minuscule et chiffre."}</Text>
-      {message && <Text style={message.error ? styles.error : styles.info}>{message.text}</Text>}
-      <PrimaryButton label="Enregistrer" disabled={busy || !!problem} onPress={save} />
+      <Card>
+        <PasswordInput value={password} onChange={setPassword} placeholder="Nouveau mot de passe" newPassword />
+        <Text style={styles.small}>{problem && password ? `Il faut ${problem}.` : "10 caractères minimum, avec majuscule, minuscule et chiffre."}</Text>
+        {message && <Text style={message.error ? styles.error : styles.info}>{message.text}</Text>}
+        <PrimaryButton label="Enregistrer" disabled={busy || !!problem} onPress={save} />
+      </Card>
     </ScrollView>
   );
 }

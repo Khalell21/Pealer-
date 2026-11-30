@@ -1,4 +1,10 @@
 import { StatusBar } from "expo-status-bar";
+import { useFonts } from "expo-font";
+import { Fraunces_400Regular } from "@expo-google-fonts/fraunces/400Regular";
+import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
+import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
+import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
+import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -9,14 +15,17 @@ import { ProfileSetup } from "./src/screens/ProfileSetup";
 import { Settings } from "./src/screens/Settings";
 import { Welcome } from "./src/screens/Welcome";
 import { supabase, type Profile } from "./src/supabase";
-import { styles } from "./src/theme";
-import { EmergencyPanel, PrimaryButton } from "./src/ui";
+import { useTheme } from "./src/theme";
+import { Backdrop, EmergencyPanel, Orb, PrimaryButton } from "./src/ui";
 
 const APP_NAME = "PsyGPT";
 
 type Screen = "loading" | "welcome" | "auth" | "reset" | "profile" | "chat" | "settings" | "offline";
 
 export default function App() {
+  const { styles, C } = useTheme();
+  // Polices embarquées (aucun appel réseau à Google : les fichiers sont dans le bundle).
+  const [fontsLoaded, fontError] = useFonts({ Fraunces_400Regular, Fraunces_600SemiBold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold });
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [screen, setScreen] = useState<Screen>("loading");
@@ -57,25 +66,34 @@ export default function App() {
 
   const inApp = !!session && !!profile?.onboarded_at && (screen === "chat" || screen === "settings");
 
+  if (!fontsLoaded && !fontError) return <View style={styles.root} />;
+
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.root}>
-        <StatusBar style="dark" />
+      <View style={styles.root}>
+      <Backdrop />
+      <SafeAreaView style={{ flex: 1 }}>
+        <StatusBar style={C.scheme === "dark" ? "light" : "dark"} />
         <View style={styles.header}>
-          <Text style={styles.brand} accessibilityRole="header">{APP_NAME}</Text>
+          <View style={styles.brandRow}>
+            <Orb size={20} active={false} />
+            <Text style={styles.brand} accessibilityRole="header">{APP_NAME}</Text>
+          </View>
           <View style={styles.headerActions}>
             {inApp && (
               <Pressable
                 accessibilityRole="button"
+                accessibilityLabel={screen === "settings" ? "Retour à la conversation" : "Réglages"}
                 onPress={() => setScreen(screen === "settings" ? "chat" : "settings")}
-                style={styles.headerLink}
+                style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
               >
-                <Text style={styles.headerLinkText}>{screen === "settings" ? "Retour" : "Réglages"}</Text>
+                <Text style={styles.iconButtonText}>{screen === "settings" ? "←" : "⚙\uFE0E"}</Text>
               </Pressable>
             )}
             {/* Toujours visible, sans compte, jamais derrière un paywall. */}
             <Pressable accessibilityRole="button" accessibilityState={{ expanded: showEmergency }}
-              onPress={() => setShowEmergency((v) => !v)} style={styles.sos}>
+              onPress={() => setShowEmergency((v) => !v)} style={({ pressed }) => [styles.sos, pressed && styles.pressed]}>
+              <View style={styles.sosDot} />
               <Text style={styles.sosText}>Aide urgente</Text>
             </Pressable>
           </View>
@@ -83,7 +101,7 @@ export default function App() {
 
         {showEmergency && <EmergencyPanel country={profile?.country ?? undefined} minor={profile?.is_minor ?? false} />}
 
-        {screen === "loading" && <ActivityIndicator style={{ marginTop: 48 }} />}
+        {screen === "loading" && <ActivityIndicator color={C.accent} style={{ marginTop: 48 }} />}
         {screen === "offline" && (
           <View style={styles.center}>
             <Text style={styles.body}>Connexion impossible pour l'instant.</Text>
@@ -101,6 +119,7 @@ export default function App() {
           <Settings profile={profile} userId={session.user.id} onProfileChanged={loadProfile} />
         )}
       </SafeAreaView>
+      </View>
     </SafeAreaProvider>
   );
 }

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View, type ScrollViewInstance } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View, type ScrollViewInstance, type TextInputInstance } from "react-native";
 import { crisisResource } from "../crisis";
 import { CHAT_URL, callFunction, supabase, type ChatReply, type ChatTurn, type Profile } from "../supabase";
-import { styles } from "../theme";
-import { CallButton, confirmAction, TextButton } from "../ui";
+import { useTheme } from "../theme";
+import { CallButton, confirmAction, FadeIn, Orb, TextButton } from "../ui";
 
 const GREETING =
   "Bonjour. Je suis PsyGPT, une IA d'écoute — pas un professionnel de santé. " +
@@ -12,7 +12,17 @@ const GREETING =
 
 const MAX_INPUT = 4000;
 
+// Amorces pour aider à commencer : elles remplissent le champ, sans envoyer.
+const STARTERS = [
+  "Je me sens anxieux·se en ce moment",
+  "J'ai besoin de vider mon sac",
+  "Je n'arrive pas à dormir",
+  "Je ne sais pas par où commencer",
+];
+
 export function Chat({ profile }: { profile: Profile }) {
+  const { styles, C } = useTheme();
+  const inputRef = useRef<TextInputInstance>(null);
   // Historique en mémoire uniquement : rien n'est stocké, ni sur l'appareil ni sur le serveur.
   const [turns, setTurns] = useState<ChatTurn[]>([{ role: "assistant", content: GREETING }]);
   const [draft, setDraft] = useState("");
@@ -79,15 +89,19 @@ export function Chat({ profile }: { profile: Profile }) {
 
   const canSend = !!draft.trim() && !sending;
 
+  const empty = turns.length === 1;
+
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       {crisis && (
-        <View style={styles.crisisBanner} accessibilityRole="alert">
-          <Text style={styles.crisisText}>{crisis}</Text>
-          <CallButton country={country} />
-        </View>
+        <FadeIn style={styles.crisisBanner}>
+          <View accessibilityRole="alert" style={{ gap: 12 }}>
+            <Text style={styles.crisisText}>{crisis}</Text>
+            <CallButton country={country} />
+          </View>
+        </FadeIn>
       )}
-      {turns.length > 1 && (
+      {!empty && (
         <View style={styles.chatTools}>
           <Text style={styles.small}>Rien n'est enregistré.</Text>
           <TextButton label="Nouvelle conversation" onPress={reset} disabled={sending} />
@@ -96,35 +110,74 @@ export function Chat({ profile }: { profile: Profile }) {
       <ScrollView
         ref={listRef}
         style={{ flex: 1 }}
-        onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: false })}
-        contentContainerStyle={{ padding: 16, gap: 10, maxWidth: 760, width: "100%", alignSelf: "center" }}
+        keyboardShouldPersistTaps="handled"
+        onContentSizeChange={() => !empty && listRef.current?.scrollToEnd({ animated: false })}
+        contentContainerStyle={[styles.chatContent, empty && { flexGrow: 1, justifyContent: "center" }]}
       >
-        {turns.map((item, i) => (
-          <View
-            key={i}
-            style={[styles.bubble, item.role === "user" ? styles.userBubble : item.notice ? styles.noticeBubble : styles.botBubble]}
-            accessibilityLabel={`${item.role === "user" ? "Toi" : "PsyGPT"} : ${item.content}`}
-          >
-            <Text style={item.role === "user" ? styles.userText : styles.botText} selectable>{item.content}</Text>
-          </View>
-        ))}
-        {sending && <Text style={styles.typing} accessibilityLiveRegion="polite">PsyGPT écrit…</Text>}
+        {empty ? (
+          <FadeIn style={[styles.hero, { gap: 18 }]}>
+            <Orb size={64} />
+            <Text style={[styles.title, { textAlign: "center" }]} accessibilityRole="header">Qu'est-ce qui est là, maintenant ?</Text>
+            <Text style={styles.lead}>Je suis une IA d'écoute, pas un professionnel de santé. Commence par où tu veux : je t'écoute.</Text>
+            <View style={styles.starters}>
+              {STARTERS.map((s, i) => (
+                <FadeIn key={s} delay={150 + i * 60}>
+                  <Pressable accessibilityRole="button" accessibilityHint="Remplit le champ de message"
+                    style={({ pressed }) => [styles.starter, pressed && styles.pressed]}
+                    onPress={() => { setDraft(s); inputRef.current?.focus(); }}>
+                    <Text style={styles.starterText}>{s}</Text>
+                  </Pressable>
+                </FadeIn>
+              ))}
+            </View>
+          </FadeIn>
+        ) : (
+          turns.map((item, i) => (
+            <FadeIn key={i}>
+              {item.role === "user" ? (
+                <View style={styles.userBubble} accessibilityLabel={`Toi : ${item.content}`}>
+                  <Text style={styles.userText} selectable>{item.content}</Text>
+                </View>
+              ) : item.notice ? (
+                <View style={styles.noticeBubble} accessibilityLabel={`Information : ${item.content}`}>
+                  <Text style={styles.noticeText}>{item.content}</Text>
+                </View>
+              ) : (
+                <View style={styles.botRow} accessibilityLabel={`PsyGPT : ${item.content}`}>
+                  <Orb size={22} active={false} />
+                  <Text style={styles.botText} selectable>{item.content}</Text>
+                </View>
+              )}
+            </FadeIn>
+          ))
+        )}
+        {sending && (
+          <FadeIn style={styles.typingRow}>
+            <Orb size={22} />
+            <Text style={styles.typing} accessibilityLiveRegion="polite">PsyGPT réfléchit…</Text>
+          </FadeIn>
+        )}
       </ScrollView>
-      <View style={styles.composer}>
-        <TextInput
-          style={styles.composerInput}
-          placeholder="Écris ce que tu ressens…"
-          accessibilityLabel="Ton message"
-          value={draft}
-          onChangeText={setDraft}
-          onKeyPress={onKeyPress}
-          multiline
-          maxLength={MAX_INPUT}
-        />
-        <Pressable accessibilityRole="button" accessibilityLabel="Envoyer" onPress={send} disabled={!canSend}
-          style={[styles.sendButton, !canSend && styles.disabled]}>
-          <Text style={styles.sendText}>Envoyer</Text>
-        </Pressable>
+      <View style={styles.composerWrap}>
+        <View style={styles.composer}>
+          <TextInput
+            ref={inputRef}
+            style={[styles.composerInput, Platform.OS === "web" && ({ outlineStyle: "none" } as object)]}
+            placeholder="Écris ce que tu ressens…"
+            placeholderTextColor={C.muted}
+            accessibilityLabel="Ton message"
+            value={draft}
+            onChangeText={setDraft}
+            onKeyPress={onKeyPress}
+            multiline
+            numberOfLines={1}
+            maxLength={MAX_INPUT}
+          />
+          <Pressable accessibilityRole="button" accessibilityLabel="Envoyer" onPress={send} disabled={!canSend}
+            style={({ pressed }) => [styles.sendButton, pressed && styles.pressed, !canSend && styles.disabled]}>
+            <Text style={styles.sendIcon}>↑</Text>
+          </Pressable>
+        </View>
       </View>
       <Text style={styles.disclosure}>PsyGPT est une IA, pas un professionnel de santé. En cas de danger : « Aide urgente ».</Text>
     </KeyboardAvoidingView>

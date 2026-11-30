@@ -1,7 +1,9 @@
-import { Alert, Linking, Platform, Pressable, Text, View } from "react-native";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AccessibilityInfo, Alert, Animated, Easing, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import { crisisResource, emergencyNumber } from "./crisis";
 import { PRIVACY_URL, TERMS_URL } from "./supabase";
-import { styles } from "./theme";
+import { useTheme } from "./theme";
 
 export const COUNTRIES: { code: string | null; label: string }[] = [
   { code: "FR", label: "France" }, { code: "BE", label: "Belgique" }, { code: "CH", label: "Suisse" },
@@ -31,26 +33,95 @@ export function confirmAction(title: string, message: string, confirmLabel: stri
   ]);
 }
 
+/** Respecte le réglage système « Réduire les animations ». */
+export function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(() => {});
+    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduced);
+    return () => sub.remove();
+  }, []);
+  return reduced;
+}
+
+/** Fond « aurore » : dégradé doux, plein écran, derrière tout le contenu. */
+export function Backdrop() {
+  const { C } = useTheme();
+  return (
+    <LinearGradient colors={C.aurora} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+      style={StyleSheet.absoluteFill} pointerEvents="none" />
+  );
+}
+
+/** Orbe qui « respire » (cycle de 10 s ≈ 6 respirations/min, rythme apaisant). Statique si animations réduites. */
+export function Orb({ size = 96, active = true }: { size?: number; active?: boolean }) {
+  const { C } = useTheme();
+  const reduced = useReducedMotion();
+  const breath = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (reduced || !active) return breath.setValue(0.5);
+    const loop = Animated.loop(Animated.sequence([
+      Animated.timing(breath, { toValue: 1, duration: 4500, easing: Easing.inOut(Easing.sin), useNativeDriver: Platform.OS !== "web" }),
+      Animated.timing(breath, { toValue: 0, duration: 5500, easing: Easing.inOut(Easing.sin), useNativeDriver: Platform.OS !== "web" }),
+    ]));
+    loop.start();
+    return () => loop.stop();
+  }, [reduced, active, breath]);
+  const scale = breath.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1.06] });
+  const haloOpacity = breath.interpolate({ inputRange: [0, 1], outputRange: [0.25, 0.55] });
+  return (
+    <View style={{ width: size * 1.3, height: size * 1.3, alignItems: "center", justifyContent: "center" }}
+      importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+      <Animated.View style={{ position: "absolute", width: size * 1.3, height: size * 1.3, borderRadius: size, opacity: haloOpacity, transform: [{ scale }] }}>
+        <LinearGradient colors={C.orb} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+          style={{ flex: 1, borderRadius: size, opacity: 0.35 }} />
+      </Animated.View>
+      <Animated.View style={{ width: size, height: size, borderRadius: size / 2, overflow: "hidden", transform: [{ scale }] }}>
+        <LinearGradient colors={C.orb} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={{ flex: 1 }} />
+        <View style={{ position: "absolute", top: size * 0.14, left: size * 0.2, width: size * 0.34, height: size * 0.22, borderRadius: size, backgroundColor: "rgba(255,255,255,0.35)" }} />
+      </Animated.View>
+    </View>
+  );
+}
+
+/** Apparition douce (fondu + léger glissement). */
+export function FadeIn({ children, delay = 0, style }: { children: ReactNode; delay?: number; style?: object }) {
+  const reduced = useReducedMotion();
+  const v = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.timing(v, { toValue: 1, duration: reduced ? 0 : 420, delay: reduced ? 0 : delay, easing: Easing.out(Easing.cubic), useNativeDriver: Platform.OS !== "web" }).start();
+  }, [v, delay, reduced]);
+  const translateY = v.interpolate({ inputRange: [0, 1], outputRange: [8, 0] });
+  return <Animated.View style={[style, { opacity: v, transform: [{ translateY }] }]}>{children}</Animated.View>;
+}
+
 export function CallButton({ country }: { country?: string }) {
+  const { styles } = useTheme();
   const number = emergencyNumber(country);
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`Appeler le ${number}`} style={styles.callButton}
+    <Pressable accessibilityRole="button" accessibilityLabel={`Appeler le ${number}`}
+      style={({ pressed }) => [styles.callButton, pressed && styles.pressed]}
       onPress={() => Linking.openURL(`tel:${number}`)}>
-      <Text style={styles.callButtonText}>Appeler le {number}</Text>
+      <Text style={styles.callButtonText}>✆  Appeler le {number}</Text>
     </Pressable>
   );
 }
 
 export function EmergencyPanel({ country, minor }: { country?: string; minor: boolean }) {
+  const { styles } = useTheme();
   return (
-    <View style={styles.emergency} accessibilityRole="alert">
-      <Text style={styles.emergencyText}>{crisisResource(country, minor)}</Text>
-      <CallButton country={country} />
-    </View>
+    <FadeIn style={styles.emergency}>
+      <View accessibilityRole="alert" style={{ gap: 12 }}>
+        <Text style={styles.emergencyTitle}>Tu n'es pas seul·e.</Text>
+        <Text style={styles.emergencyText}>{crisisResource(country, minor)}</Text>
+        <CallButton country={country} />
+      </View>
+    </FadeIn>
   );
 }
 
 export function LegalLinks() {
+  const { styles } = useTheme();
   const open = (url: string, name: string) =>
     url ? Linking.openURL(url) : notify(name, "Document à rédiger avant la mise en ligne.");
   return (
@@ -66,46 +137,53 @@ export function LegalLinks() {
 }
 
 export function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+  const { styles } = useTheme();
   return (
     <Pressable accessibilityRole="radio" accessibilityState={{ selected }} onPress={onPress}
-      style={[styles.chip, selected && styles.chipOn]}>
+      style={({ pressed }) => [styles.chip, selected && styles.chipOn, pressed && styles.pressed]}>
       <Text style={[styles.chipText, selected && styles.chipTextOn]}>{label}</Text>
     </Pressable>
   );
 }
 
 type ButtonProps = { label: string; onPress: () => void; disabled?: boolean };
+type Variant = "primary" | "secondary" | "danger" | "text";
 
-export function PrimaryButton({ label, onPress, disabled }: ButtonProps) {
+function Button({ label, onPress, disabled, variant }: ButtonProps & { variant: Variant }) {
+  const { styles } = useTheme();
+  const box = { primary: styles.primary, secondary: styles.secondary, danger: styles.dangerButton, text: styles.textButton }[variant];
+  const txt = { primary: styles.primaryText, secondary: styles.secondaryText, danger: styles.dangerText, text: styles.textButtonText }[variant];
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ disabled: !!disabled }} onPress={onPress} disabled={disabled}
-      style={[styles.primary, disabled && styles.disabled]}>
-      <Text style={styles.primaryText}>{label}</Text>
+      style={({ pressed }) => [box, pressed && styles.pressed, disabled && styles.disabled]}>
+      <Text style={txt}>{label}</Text>
     </Pressable>
   );
 }
 
-export function SecondaryButton({ label, onPress, disabled }: ButtonProps) {
+export const PrimaryButton = (p: ButtonProps) => <Button {...p} variant="primary" />;
+export const SecondaryButton = (p: ButtonProps) => <Button {...p} variant="secondary" />;
+export const DangerButton = (p: ButtonProps) => <Button {...p} variant="danger" />;
+export const TextButton = (p: ButtonProps) => <Button {...p} variant="text" />;
+
+/** Carte « verre dépoli » pour regrouper du contenu. */
+export function Card({ children, title }: { children: ReactNode; title?: string }) {
+  const { styles } = useTheme();
   return (
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled: !!disabled }} onPress={onPress} disabled={disabled}
-      style={[styles.secondary, disabled && styles.disabled]}>
-      <Text style={styles.secondaryText}>{label}</Text>
-    </Pressable>
+    <View style={styles.card}>
+      {title && <Text style={styles.cardTitle} accessibilityRole="header">{title}</Text>}
+      {children}
+    </View>
   );
 }
 
-export function TextButton({ label, onPress, disabled }: ButtonProps) {
+/** Ligne d'information avec pastille-icône. */
+export function Point({ icon, children }: { icon: string; children: ReactNode }) {
+  const { styles } = useTheme();
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled} style={[styles.textButton, disabled && styles.disabled]}>
-      <Text style={styles.textButtonText}>{label}</Text>
-    </Pressable>
-  );
-}
-
-export function DangerButton({ label, onPress, disabled }: ButtonProps) {
-  return (
-    <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled} style={[styles.dangerButton, disabled && styles.disabled]}>
-      <Text style={styles.dangerText}>{label}</Text>
-    </Pressable>
+    <View style={styles.point}>
+      <View style={styles.pointIcon}><Text style={styles.pointIconText}>{icon}</Text></View>
+      <Text style={styles.pointText}>{children}</Text>
+    </View>
   );
 }
