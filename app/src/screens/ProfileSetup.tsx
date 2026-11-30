@@ -1,16 +1,50 @@
-import { useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { useMemo, useState } from "react";
+import { ScrollView, Text, TextInput, View } from "react-native";
 import { supabase } from "../supabase";
 import { useTheme } from "../theme";
 import { Card, Chip, COUNTRIES, FadeIn, PrimaryButton } from "../ui";
 
+/** Drapeau emoji à partir du code pays ISO (ex. « FR » → 🇫🇷). */
+export function flag(code: string | null) {
+  if (!code) return "🌍";
+  return String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+}
+
+const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** Pays deviné depuis la langue de l'appareil (ex. fr-BE → BE). Simple suggestion, jamais présélectionnée. */
+function deviceCountry(): string | null {
+  try {
+    const locales = [Intl.DateTimeFormat().resolvedOptions().locale, ...((globalThis.navigator?.languages as string[] | undefined) ?? [])];
+    for (const l of locales) {
+      const m = /[-_]([A-Z]{2})\b/.exec(l ?? "");
+      if (m && COUNTRIES.some((c) => c.code === m[1])) return m[1];
+    }
+  } catch { /* ignore */ }
+  return null;
+}
+
 export function CountryPicker({ value, onChange }: { value: string | null | undefined; onChange: (c: string | null) => void }) {
-  const { styles } = useTheme();
+  const { styles, C } = useTheme();
+  const [query, setQuery] = useState("");
+  const suggested = useMemo(deviceCountry, []);
+  const q = fold(query.trim());
+  const list = q
+    ? COUNTRIES.filter((c) => fold(c.label).includes(q) || (c.code ?? "").toLowerCase() === q || c.code === null)
+    : [...COUNTRIES].sort((a, b) => Number(b.code === suggested) - Number(a.code === suggested));
   return (
-    <View style={styles.chips} accessibilityRole="radiogroup">
-      {COUNTRIES.map((c) => (
-        <Chip key={c.label} label={c.label} selected={value === c.code} onPress={() => onChange(c.code)} />
-      ))}
+    <View style={{ gap: 12 }}>
+      <TextInput style={styles.input} placeholder="Rechercher un pays" placeholderTextColor={C.muted}
+        accessibilityLabel="Rechercher un pays" value={query} onChangeText={setQuery} autoCorrect={false} />
+      {suggested && !q && value === undefined && (
+        <Text style={styles.small}>Suggestion d'après la langue de ton appareil : {flag(suggested)} {COUNTRIES.find((c) => c.code === suggested)?.label}</Text>
+      )}
+      <View style={styles.chips} accessibilityRole="radiogroup">
+        {list.map((c) => (
+          <Chip key={c.label} label={`${flag(c.code)}  ${c.label}`} accessibilityLabel={c.label}
+            selected={value === c.code} onPress={() => onChange(c.code)} />
+        ))}
+      </View>
     </View>
   );
 }

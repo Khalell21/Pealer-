@@ -150,10 +150,10 @@ export function LegalLinks() {
   );
 }
 
-export function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+export function Chip({ label, selected, onPress, accessibilityLabel }: { label: string; selected: boolean; onPress: () => void; accessibilityLabel?: string }) {
   const { styles } = useTheme();
   return (
-    <Pressable accessibilityRole="radio" accessibilityState={{ selected }} onPress={onPress}
+    <Pressable accessibilityRole="radio" accessibilityState={{ selected }} accessibilityLabel={accessibilityLabel ?? label} onPress={onPress}
       style={({ pressed }) => [styles.chip, selected && styles.chipOn, pressed && styles.pressed]}>
       <Text style={[styles.chipText, selected && styles.chipTextOn]}>{label}</Text>
     </Pressable>

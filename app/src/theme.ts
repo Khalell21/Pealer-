@@ -123,7 +123,7 @@ function makeStyles(C: Palette) {
     legal: { flexDirection: "row", gap: 18, flexWrap: "wrap", justifyContent: "center" },
     link: { fontFamily: F.medium, color: C.muted, textDecorationLine: "underline", fontSize: 13 },
 
-    input: { backgroundColor: C.surfaceStrong, borderWidth: 1, borderColor: C.line, borderRadius: 18, paddingHorizontal: 18, paddingVertical: 15, fontSize: 16, fontFamily: F.body, color: C.ink },
+    input: { ...(Platform.OS === "web" ? ({ outlineColor: C.accent } as object) : {}), backgroundColor: C.surfaceStrong, borderWidth: 1, borderColor: C.line, borderRadius: 18, paddingHorizontal: 18, paddingVertical: 15, fontSize: 16, fontFamily: F.body, color: C.ink },
     inputFocus: { borderColor: C.accent },
     passwordWrap: { justifyContent: "center" },
     peek: { position: "absolute", right: 8, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999 },
