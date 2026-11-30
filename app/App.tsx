@@ -17,7 +17,7 @@ import { Settings } from "./src/screens/Settings";
 import { Welcome } from "./src/screens/Welcome";
 import { supabase, type Profile } from "./src/supabase";
 import { useTheme } from "./src/theme";
-import { Backdrop, EmergencyPanel, Orb, PrimaryButton } from "./src/ui";
+import { Backdrop, BreatheButton, EmergencyPanel, Orb, PrimaryButton, useOnline } from "./src/ui";
 import { Breathing } from "./src/screens/Breathing";
 
 const APP_NAME = "PsyGPT";
@@ -39,6 +39,7 @@ export default function App() {
   // Exercice en surimpression : l'écran dessous (et la conversation en cours) reste intact.
   const [breathing, setBreathing] = useState(false);
   const openBreathing = () => { setShowEmergency(false); setBreathing(true); };
+  const online = useOnline();
 
   const loadProfile = useCallback(async () => {
     const { data, error } = await supabase
@@ -71,6 +72,12 @@ export default function App() {
     if (session && screen !== "reset") loadProfile();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.user.id, loadProfile]);
+
+  // Retour du réseau sur l'écran « hors connexion » : on réessaie tout seul.
+  useEffect(() => {
+    if (online && screen === "offline") loadProfile();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online]);
 
   const inApp = !!session && !!profile?.onboarded_at && (screen === "chat" || screen === "settings");
 
@@ -115,13 +122,23 @@ export default function App() {
           <EmergencyPanel country={profile?.country ?? undefined} minor={profile?.is_minor ?? false} onBreathe={openBreathing} />
         )}
 
+        {!online && (
+          <View style={[styles.noticeBubble, { marginBottom: 8 }]} accessibilityRole="alert">
+            <Text style={styles.noticeText}>Hors connexion · Aide urgente et respiration restent disponibles</Text>
+          </View>
+        )}
+
         <View style={{ flex: 1 }}>
 
         {screen === "loading" && <ActivityIndicator color={C.accent} style={{ marginTop: 48 }} />}
         {screen === "offline" && (
           <View style={styles.center}>
             <Text style={styles.body}>Connexion impossible pour l'instant.</Text>
+            <Text style={[styles.small, { textAlign: "center" }]}>
+              L'IA a besoin d'internet. En attendant, « Aide urgente » et l'exercice de respiration marchent sans connexion.
+            </Text>
             <PrimaryButton label="Réessayer" onPress={() => { setScreen("loading"); loadProfile(); }} />
+            <BreatheButton onPress={openBreathing} />
           </View>
         )}
         {screen === "welcome" && (

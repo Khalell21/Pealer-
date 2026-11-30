@@ -22,8 +22,7 @@
       "favicon": "./assets/favicon.png",
       "name": "PsyGPT",
       "shortName": "PsyGPT",
-      "backgroundColor": "#F6F1EA",
-      "themeColor": "#F6F1EA"
+      "backgroundColor": "#F6F1EA"
     },
     "plugins": [
       "expo-font",

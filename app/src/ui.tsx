@@ -44,6 +44,21 @@ export function useReducedMotion() {
   return reduced;
 }
 
+/** Connexion internet (web uniquement ; sur mobile natif, on considère qu'on est en ligne). */
+export function useOnline() {
+  const nav = Platform.OS === "web" ? (globalThis.navigator as Navigator | undefined) : undefined;
+  const [online, setOnline] = useState(nav?.onLine ?? true);
+  useEffect(() => {
+    if (Platform.OS !== "web" || !globalThis.addEventListener) return;
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    globalThis.addEventListener("online", on);
+    globalThis.addEventListener("offline", off);
+    return () => { globalThis.removeEventListener("online", on); globalThis.removeEventListener("offline", off); };
+  }, []);
+  return online;
+}
+
 /** Fond « aurore » : dégradé doux, plein écran, derrière tout le contenu. */
 export function Backdrop() {
   const { C } = useTheme();
