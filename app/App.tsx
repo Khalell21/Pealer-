@@ -17,6 +17,7 @@ import { Welcome } from "./src/screens/Welcome";
 import { supabase, type Profile } from "./src/supabase";
 import { useTheme } from "./src/theme";
 import { Backdrop, EmergencyPanel, Orb, PrimaryButton } from "./src/ui";
+import { Breathing } from "./src/screens/Breathing";
 
 const APP_NAME = "PsyGPT";
 
@@ -31,6 +32,9 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>("loading");
   const [consented, setConsented] = useState(false);
   const [showEmergency, setShowEmergency] = useState(false);
+  // Exercice en surimpression : l'écran dessous (et la conversation en cours) reste intact.
+  const [breathing, setBreathing] = useState(false);
+  const openBreathing = () => { setShowEmergency(false); setBreathing(true); };
 
   const loadProfile = useCallback(async () => {
     const { data, error } = await supabase
@@ -99,7 +103,11 @@ export default function App() {
           </View>
         </View>
 
-        {showEmergency && <EmergencyPanel country={profile?.country ?? undefined} minor={profile?.is_minor ?? false} />}
+        {showEmergency && (
+          <EmergencyPanel country={profile?.country ?? undefined} minor={profile?.is_minor ?? false} onBreathe={openBreathing} />
+        )}
+
+        <View style={{ flex: 1 }}>
 
         {screen === "loading" && <ActivityIndicator color={C.accent} style={{ marginTop: 48 }} />}
         {screen === "offline" && (
@@ -114,10 +122,17 @@ export default function App() {
         {screen === "auth" && <Auth onBack={() => setScreen("welcome")} />}
         {screen === "reset" && <ResetPassword onDone={() => { setScreen("loading"); loadProfile(); }} />}
         {screen === "profile" && session && <ProfileSetup userId={session.user.id} onDone={loadProfile} />}
-        {screen === "chat" && profile && <Chat profile={profile} />}
+        {screen === "chat" && profile && <Chat profile={profile} onBreathe={openBreathing} />}
         {screen === "settings" && profile && session && (
           <Settings profile={profile} userId={session.user.id} onProfileChanged={loadProfile} />
         )}
+        {breathing && (
+          <View style={styles.overlay}>
+            <Backdrop />
+            <Breathing country={profile?.country ?? undefined} onClose={() => setBreathing(false)} />
+          </View>
+        )}
+        </View>
       </SafeAreaView>
       </View>
     </SafeAreaProvider>

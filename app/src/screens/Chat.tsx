@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput,
 import { crisisResource } from "../crisis";
 import { CHAT_URL, callFunction, supabase, type ChatReply, type ChatTurn, type Profile } from "../supabase";
 import { useTheme } from "../theme";
-import { CallButton, confirmAction, FadeIn, Orb, TextButton } from "../ui";
+import { BreatheButton, CallButton, confirmAction, FadeIn, Orb, TextButton } from "../ui";
 
 const GREETING =
   "Bonjour. Je suis PsyGPT, une IA d'écoute — pas un professionnel de santé. " +
@@ -20,7 +20,7 @@ const STARTERS = [
   "Je ne sais pas par où commencer",
 ];
 
-export function Chat({ profile }: { profile: Profile }) {
+export function Chat({ profile, onBreathe }: { profile: Profile; onBreathe: () => void }) {
   const { styles, C } = useTheme();
   const inputRef = useRef<TextInputInstance>(null);
   // Historique en mémoire uniquement : rien n'est stocké, ni sur l'appareil ni sur le serveur.
@@ -97,7 +97,10 @@ export function Chat({ profile }: { profile: Profile }) {
         <FadeIn style={styles.crisisBanner}>
           <View accessibilityRole="alert" style={{ gap: 12 }}>
             <Text style={styles.crisisText}>{crisis}</Text>
-            <CallButton country={country} />
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+              <CallButton country={country} />
+              <BreatheButton onPress={onBreathe} />
+            </View>
           </View>
         </FadeIn>
       )}

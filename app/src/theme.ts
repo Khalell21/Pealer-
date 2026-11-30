@@ -87,6 +87,9 @@ function makeStyles(C: Palette) {
     emergencyTitle: { fontFamily: F.display, fontSize: 19, color: C.dangerText },
     emergencyText: { fontFamily: F.body, color: C.ink, fontSize: 15, lineHeight: 22 },
     callButton: { alignSelf: "flex-start", backgroundColor: C.danger, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 999, flexDirection: "row", gap: 8, alignItems: "center" },
+    breatheButton: { alignSelf: "flex-start", backgroundColor: C.surfaceStrong, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 999, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line },
+    breatheText: { fontFamily: F.bold, color: C.ink, fontSize: 15 },
+    overlay: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: C.bg, zIndex: 10 },
     callButtonText: { fontFamily: F.bold, color: C.onDanger, fontSize: 15 },
 
     page: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 40, gap: 16, maxWidth: 560, width: "100%", alignSelf: "center" },

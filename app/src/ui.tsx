@@ -107,14 +107,28 @@ export function CallButton({ country }: { country?: string }) {
   );
 }
 
-export function EmergencyPanel({ country, minor }: { country?: string; minor: boolean }) {
+/** Ouvre l'exercice de respiration (gratuit, hors ligne). */
+export function BreatheButton({ onPress }: { onPress: () => void }) {
+  const { styles } = useTheme();
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress}
+      style={({ pressed }) => [styles.breatheButton, pressed && styles.pressed]}>
+      <Text style={styles.breatheText}>◯  Respirer avec moi</Text>
+    </Pressable>
+  );
+}
+
+export function EmergencyPanel({ country, minor, onBreathe }: { country?: string; minor: boolean; onBreathe: () => void }) {
   const { styles } = useTheme();
   return (
     <FadeIn style={styles.emergency}>
       <View accessibilityRole="alert" style={{ gap: 12 }}>
         <Text style={styles.emergencyTitle}>Tu n'es pas seul·e.</Text>
         <Text style={styles.emergencyText}>{crisisResource(country, minor)}</Text>
-        <CallButton country={country} />
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+          <CallButton country={country} />
+          <BreatheButton onPress={onBreathe} />
+        </View>
       </View>
     </FadeIn>
   );
