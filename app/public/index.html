@@ -20,6 +20,20 @@
       body { overflow: hidden; margin: 0; background: #F6F1EA; }
       @media (prefers-color-scheme: dark) { body { background: #0D1014; } }
       #root { display: flex; height: 100%; flex: 1; }
+      /* Remplissage automatique (Safari/Chrome) : garder les couleurs de l'app au lieu du jaune. */
+      input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+        -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+        -webkit-text-fill-color: #17191F !important;
+        caret-color: #17191F;
+        transition: background-color 9999s ease-out 0s;
+      }
+      @media (prefers-color-scheme: dark) {
+        input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+          -webkit-box-shadow: 0 0 0 1000px #171B21 inset !important;
+          -webkit-text-fill-color: #ECEEF2 !important;
+          caret-color: #ECEEF2;
+        }
+      }
     </style>
   </head>
   <body>
