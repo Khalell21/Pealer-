@@ -1,0 +1,24 @@
+<template>
+  <style>
+      #root { position: absolute; inset: 0; color: #f6efe3; font-family: "Inter"; }
+      .box { position: absolute; left: 120px; width: 660px; top: 300px; height: 940px;
+             display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .kicker { font-size: 36px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d4a64a; }
+      .big { font-family: "Archivo Black"; font-size: 100px; line-height: 1.04; margin-top: 28px; }
+      .sub { font-size: 48px; font-weight: 700; margin-top: 40px; }
+
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div class="box" id="s1-box">
+      <div class="kicker">Pack Noël Midjourney</div>
+      <div class="big">Vos visuels de Noël</div>
+      <div class="sub" id="s1-sub">en un copier-coller</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-box", { scale: 1.08 }, { scale: 1, duration: 0.8, ease: "power3.out" }, 0);
+    tl.fromTo("#s1-sub", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.6);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>
