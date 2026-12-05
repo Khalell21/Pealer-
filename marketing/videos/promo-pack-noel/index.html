@@ -9,6 +9,8 @@
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0f3d2e; }
       #bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, #17573f 0%, #0f3d2e 60%, #0a2a20 100%); }
       #snow { position: absolute; inset: 0; }
+      #dots { position: absolute; top: 330px; left: 120px; width: 660px; display: flex; justify-content: center; gap: 22px; }
+      .dot { width: 26px; height: 26px; border-radius: 50%; border: 4px solid #f6efe3; background: transparent; }
       .flake { position: absolute; border-radius: 50%; background: #ffffff; }
     </style>
   </head>
@@ -47,6 +49,13 @@
       <div class="flake" id="f28" style="left:589px;top:360px;width:14px;height:14px;opacity:0.7"></div>
       <div class="flake" id="f29" style="left:590px;top:1501px;width:10px;height:10px;opacity:0.7"></div>
       </div>
+      <div id="dots" data-layout-ignore>
+        <div class="dot" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+        <div class="dot" id="dot3"></div>
+        <div class="dot" id="dot4"></div>
+      </div>
+      <audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="11.9" data-media-start="0.1" data-track-index="2" data-volume="1"></audio>
       <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="3" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="6" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
@@ -57,6 +66,11 @@
       // Neige : chaque flocon descend lentement pendant toute la vidéo
       gsap.utils.toArray(".flake").forEach((f, i) => {
         tl.fromTo(f, { y: 0, x: 0 }, { y: 520 + (i % 5) * 80, x: (i % 2 ? 30 : -30), duration: 12, ease: "none" }, 0);
+      });
+      // Compteur de progression : un point de plus par scène
+      [0, 3, 6, 9].forEach((t, i) => {
+        tl.fromTo("#dot" + (i + 1), { backgroundColor: "rgba(212,166,74,0)", borderColor: "#f6efe3", scale: 1 },
+          { backgroundColor: "rgba(212,166,74,1)", borderColor: "#d4a64a", scale: 1.25, duration: 0.2, ease: "back.out(3)" }, t);
       });
       window.__timelines["main"] = tl;
       tl.seek(0);
