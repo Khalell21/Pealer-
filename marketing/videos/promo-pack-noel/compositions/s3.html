@@ -1,0 +1,28 @@
+<template>
+  <style>
+      #root { position: absolute; inset: 0; color: #f6efe3; font-family: "Inter"; }
+      .box { position: absolute; left: 120px; width: 660px; top: 300px; height: 940px;
+             display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .kicker { font-size: 36px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d4a64a; }
+      .big { font-family: "Archivo Black"; font-size: 100px; line-height: 1.04; margin-top: 28px; }
+      .sub { font-size: 48px; font-weight: 700; margin-top: 40px; }
+
+      .tag { font-size: 52px; font-weight: 900; padding: 20px 40px; border-radius: 999px; margin: 16px 0; background: #f6efe3; color: #0f3d2e; }
+      .tag.alt { background: #c8102e; color: #f6efe3; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div class="box" id="s3-box">
+      <div class="tag" id="s3-t1">Cartes de vœux</div>
+      <div class="tag alt" id="s3-t2">Pull moche</div>
+      <div class="tag" id="s3-t3">Effet glossy</div>
+      <div class="tag alt" id="s3-t4">Visuels pro</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ["#s3-t1", "#s3-t2", "#s3-t3", "#s3-t4"].forEach((t, i) => {
+      tl.fromTo(t, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, i * 0.5);
+    });
+    window.__timelines["s3"] = tl;
+  </script>
+</template>
