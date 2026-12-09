@@ -2,7 +2,7 @@
 
 - **Slug**: pack-noel-midjourney
 - **Decided**: 2026-12-09
-- **Verdict**: needs-clarification
+- **Verdict**: go (option A, en test) + option C pour 2027 — mis à jour le 2026-12-09 après réponse du vendeur
 - **Artifacts reviewed**: intake.md | research.md | problem.md | concept.md
 
 ## Scorecard
@@ -27,3 +27,19 @@
   - [NEEDS CLARIFICATION: as-tu un abonnement Midjourney pour générer ~27 images d'exemple (9 × 3 prompts) cette semaine ?]
   - [NEEDS CLARIFICATION: as-tu un compte (Instagram, TikTok…) pour diffuser la vidéo promo ?]
 - **Revisit stage**: decide (les réponses suffisent à trancher ; pas besoin de refaire la recherche)
+
+## Mise à jour du 2026-12-09 — décision du vendeur
+
+Le vendeur choisit de **combiner A et C** :
+- **2026 : option A, en expérience.** Mini-lancement de 3 prompts, sans objectif de revenu. Réussite = 2 ou 3 ventes, ou simplement apprendre ce qui intéresse. Un échec n'en est pas un : c'est de la donnée pour 2027.
+- **2027 : option C, lancement complet.** Préparation dès septembre (environ 30 prompts par mois en septembre, octobre et novembre), teasing à partir de début novembre, et montée en visibilité grâce à Halloween et Thanksgiving avant Noël.
+
+Plan détaillé et archive de tout ce qui est connu : `marketing/plan-noel-2027.md`.
+
+## If go — Handoff
+
+- **Problem** : obtenir les premières ventes réelles et apprendre ce qui se vend, sans pression de revenu.
+- **Chosen approach** : option A en 2026, puis option C (saison complète) en 2027.
+- **In scope / out of scope** : 2026 = 3 prompts sur PromptBase + pack Gumroad + vidéo ; pas d'Etsy, pas de pub payante. 2027 : voir le plan.
+- **Success metrics** : 2026 = 2 ou 3 ventes, plus des vues et des favoris notés ; 2027 = défini dans le plan.
+- **Carried-forward open questions** : accès Midjourney, canal de diffusion, délai de validation PromptBase.
