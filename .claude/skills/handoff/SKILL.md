@@ -3,14 +3,14 @@ name: handoff
 description: Crée un document de passation pour démarrer le prochain chat sans perte de contexte. Étape 9 (finale) de la chaîne Pealer. Trigger - "/handoff", "résume pour le prochain chat", "passation".
 ---
 
-# Hand Off — passer le relais au prochain chat
+# Hand Off : passer le relais au prochain chat
 
 ## Ce que tu produis
 Un fichier `handoffs/AAAA-MM-JJ-<sujet>.md` (dossier à la racine du repo), autonome : quelqu'un qui n'a rien vu doit pouvoir continuer.
 
 ## Structure
 ```markdown
-# Passation — <sujet> — <date>
+# Passation : <sujet> (<date>)
 
 ## Objectif
 <ce qu'on cherche à obtenir, une à deux phrases>
@@ -22,7 +22,7 @@ Un fichier `handoffs/AAAA-MM-JJ-<sujet>.md` (dossier à la racine du repo), auto
 - …
 
 ## Prompt / livrable actuel
-<le prompt final ou le chemin du fichier>
+<le prompt final en entier. Un chemin de fichier seul ne suffit pas : le prochain chat n'a peut-être pas accès au repo>
 
 ## Questions ouvertes
 - …

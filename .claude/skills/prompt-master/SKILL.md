@@ -3,29 +3,29 @@ name: prompt-master
 description: Transforme un brain dump (idée brute, notes en vrac, vocal retranscrit) en spec de tâche propre et prête à coller dans Claude. Étape 1 de la chaîne Pealer. Trigger - "/prompt-master", "fais-moi un prompt", "transforme ça en prompt", ou quand l'utilisateur colle une idée en vrac et veut un prompt.
 ---
 
-# Prompt Master — brain dump in, task spec out
+# Prompt Master : brain dump in, task spec out
 
 ## Ce que tu fais
 Tu prends le texte brut de l'utilisateur et tu en sors **un prompt structuré**, sans rien inventer.
 
 ## Étapes
 1. Lis tout le dump. Repère : l'objectif réel, le livrable, le public, les contraintes, le contexte, ce qui manque.
-2. N'invente aucun fait. Ce qui manque devient un `[À PRÉCISER : …]` dans le prompt.
-3. Si plus de 3 trous bloquants : propose d'enchaîner sur `/grill-me` au lieu de deviner.
-4. Rends le prompt dans ce format :
+2. N'invente aucun fait. Ce qui manque devient un `[À PRÉCISER : …]` dans le prompt. Tu peux reformuler ce que l'utilisateur a dit ; tu n'ajoutes pas d'exigence qu'il n'a pas exprimée.
+3. Un trou est **bloquant** si sa réponse change le livrable, le lecteur ou le but. S'il y a plus de 3 trous bloquants, propose d'enchaîner sur `/grill-me` au lieu de deviner.
+4. Rends le prompt dans ce format (la tâche d'abord, parce que le modèle doit savoir tout de suite ce qu'on attend de lui) :
 
 ```
-# Rôle
-<qui Claude doit être, en une phrase, seulement si ça change le résultat>
+# Tâche
+<ce qu'il faut produire, verbe d'action, une seule tâche principale>
 
 # Contexte
 <pourquoi cette tâche existe, pour qui, ce qui a déjà été fait>
 
-# Tâche
-<ce qu'il faut produire, verbe d'action, une seule tâche principale>
+# Rôle
+<qui Claude doit être, en une phrase. Garde cette section seulement si le rôle apporte un savoir ou un point de vue que la tâche seule ne donne pas ; sinon supprime-la>
 
 # Contraintes
-<ce qui est imposé : longueur, ton, outils, interdits — avec la raison quand elle aide>
+<ce qui est imposé : longueur, ton, outils, interdits, avec la raison quand elle aide>
 
 # Format de sortie
 <structure exacte du livrable>
@@ -34,7 +34,7 @@ Tu prends le texte brut de l'utilisateur et tu en sors **un prompt structuré**,
 <comment on sait que c'est réussi, vérifiable>
 ```
 
-5. Sous le prompt, une ligne : « Trous restants : … » (ou « aucun »), et l'étape suivante conseillée (`/grill-me`, `/opus` ou `/fable`).
+5. Sous le prompt, une ligne : « Trous restants : … » (ou « aucun »), puis l'étape suivante conseillée : `/grill-me` s'il reste des trous bloquants, sinon `/how-to` si la démarche n'est pas évidente, sinon `/opus` ou `/fable`.
 
 ## Règles
 - Dis ce qu'il faut faire, pas seulement ce qu'il ne faut pas faire.

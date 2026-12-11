@@ -1,9 +1,9 @@
 ---
 name: anti-ai
-description: Retire les tics d'écriture IA d'un brouillon (texte final ou prompt) pour qu'il sonne humain. Étape 7 de la chaîne Pealer. Trigger - "/anti-ai", "ça fait trop IA", "enlève le style ChatGPT".
+description: Retire les tics d'écriture IA d'un brouillon (texte final ou prompt) pour qu'il sonne humain. Étape 6 de la chaîne Pealer. Trigger - "/anti-ai", "ça fait trop IA", "enlève le style ChatGPT".
 ---
 
-# Anti-AI — enlever les tics IA
+# Anti-AI : enlever les tics IA
 
 ## Repère et corrige
 **Vocabulaire** : « plonger dans », « crucial », « essentiel », « incontournable », « véritable », « au cœur de », « dans un monde où », « en constante évolution », « n'hésitez pas », « levier », « booster », « game-changer », « robuste », « fluide », « delve », « tapestry », « landscape ».
@@ -22,6 +22,6 @@ description: Retire les tics d'écriture IA d'un brouillon (texte final ou promp
 
 ## Méthode
 1. Liste les tics trouvés (court).
-2. Réécris : dis la chose directement, avec des mots simples et concrets. Garde le sens et la longueur à ±10 %.
-3. Si `personal-voice/voice.md` est rempli, respecte-le en priorité.
-4. Si c'est un prompt : ajoute à la fin une consigne qui nomme les tics précis à éviter dans la sortie (nommer des patterns précis marche mieux que « évite le style IA »).
+2. **Si c'est un texte final** : réécris. Dis la chose directement, avec des mots simples et concrets. Garde le sens et la longueur à ±10 %.
+3. **Si c'est un prompt** : le travail principal est de protéger la sortie. Ajoute à la fin une consigne qui nomme les tics précis à éviter dans ce que Claude produira (nommer des patterns précis marche mieux que « évite le style IA »). Nettoie aussi le texte du prompt lui-même ; la limite de ±10 % s'applique à ce nettoyage, pas à la consigne ajoutée.
+4. Le profil `.claude/skills/personal-voice/voice.md` passe avant cette liste : une expression que l'utilisateur emploie vraiment reste, même si elle ressemble à un tic.

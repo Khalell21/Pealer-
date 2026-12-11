@@ -9,4 +9,4 @@
 - Emojis / ponctuation : [à remplir]
 
 ## Extraits réels
-[à remplir — 2 ou 3 courts passages écrits par moi]
+[à remplir : 2 ou 3 courts passages écrits par moi]
