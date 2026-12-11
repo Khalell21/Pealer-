@@ -1,0 +1,22 @@
+{
+  "name": "pealer-",
+  "version": "1.0.0",
+  "description": "Prompt Dealer, making prompt for my usage that I wanna share or sell maybe.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Khalell21/Pealer-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Khalell21/Pealer-/issues"
+  },
+  "homepage": "https://github.com/Khalell21/Pealer-#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}
