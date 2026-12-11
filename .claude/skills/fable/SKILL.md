@@ -1,11 +1,11 @@
 ---
 name: fable
-description: Polit un prompt pour Claude Fable 5.2 (le modèle le plus capable). Étape 4 de la chaîne Pealer, au choix avec /opus selon le modèle cible. Trigger - "/fable", "optimise pour Fable".
+description: Polit un prompt pour Claude Fable 5.2 (le modèle le plus capable). Étape 6 de la chaîne Pealer, au choix avec /opus selon le modèle cible. Trigger - "/fable", "optimise pour Fable".
 ---
 
 # Fable Prompter : même polish, réglé pour Fable 5.2
 
-Étape 4 de la chaîne : utilise `/fable` **ou** `/opus`, selon le modèle qui exécutera le prompt. Pas les deux à la suite.
+Étape 6 de la chaîne : utilise `/fable` **ou** `/opus`, selon le modèle qui exécutera le prompt. Pas les deux à la suite.
 
 Applique la checklist de `.claude/skills/opus/SKILL.md` (sans repasser par `/opus`), puis ces réglages propres à Fable 5.2.
 
@@ -20,4 +20,4 @@ Applique la checklist de `.claude/skills/opus/SKILL.md` (sans repasser par `/opu
 8. **Mise en forme :** Fable met peu de listes et de gras. Si tu veux des listes, dis quand ; retire les consignes anti-formatage héritées.
 
 ## Sortie
-Prompt optimisé + changelog (« changé → pourquoi ») + effort conseillé : medium pour une tâche courte (un post, un mail), high pour une tâche longue ou difficile ; xhigh seulement si un gain a été mesuré.
+Le prompt optimisé complet + changelog (« changé → pourquoi ») + effort conseillé : medium pour une tâche courte (un post, un mail), high pour une tâche longue ou difficile ; xhigh seulement si un gain a été mesuré.

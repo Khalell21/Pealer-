@@ -22,7 +22,7 @@ Un fichier `handoffs/AAAA-MM-JJ-<sujet>.md` (dossier à la racine du repo), auto
 - …
 
 ## Prompt / livrable actuel
-<le prompt final en entier. Un chemin de fichier seul ne suffit pas : le prochain chat n'a peut-être pas accès au repo>
+<le prompt final en entier. Un chemin de fichier seul ne suffit pas : le prochain chat n'a peut-être pas accès au repo. Si le livrable dépend d'autres fichiers (profil de voix, exemples), copie-les aussi, en entier>
 
 ## Questions ouvertes
 - …
