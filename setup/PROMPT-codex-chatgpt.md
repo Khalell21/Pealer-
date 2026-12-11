@@ -40,6 +40,8 @@ T=$(mktemp -d); mkdir -p ~/.agents/skills
   for d in "$T"/o/*/; do [ -f "$d/SKILL.md" ] && cp -r "$d" ~/.agents/skills/; done) || echo "ÉCHEC : OneWave"
 (git clone -q --depth 1 https://github.com/sybil-solutions/skill-distill "$T/s" && \
   cp -r "$T"/s/skills/skill-distill ~/.agents/skills/) || echo "ÉCHEC : skill-distill"
+(git clone -q --depth 1 https://github.com/cloudflare/security-audit-skill "$T/c" && \
+  rm -rf ~/.agents/skills/security-audit && cp -rL "$T"/c/skills/security-audit ~/.agents/skills/) || echo "ÉCHEC : security-audit"
 rm -rf "$T"
 
 # 3. Outils
