@@ -9,8 +9,8 @@
 - [x] Modèles : `prompts/_template/`, `evals/_template/`
 
 ## Étape 2 — Proactivité (gratuit, à activer)
-- [ ] Tâche planifiée hebdomadaire : `/scout` chaque lundi, résultat dans le backlog
-- [ ] Tâche planifiée mensuelle : `/eval-prompt all` pour détecter les prompts cassés par un nouveau modèle
+- [x] Tâche planifiée hebdomadaire : `/scout` chaque lundi, résultat dans le backlog
+- [x] Tâche planifiée mensuelle : `/eval-prompt all` pour détecter les prompts cassés par un nouveau modèle
 - [ ] Plugins Anthropic : Skill Evals, Agent Trajectory Evals, Agent Guardrails
 
 ## Étape 3 — Multi-modèles (payant à l'usage)
