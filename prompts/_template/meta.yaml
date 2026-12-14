@@ -1,0 +1,12 @@
+name: nom-du-prompt
+title: Titre lisible
+status: draft            # draft | ready | published | retired
+target: "qui l'utilise"
+language: fr
+tags: []
+price_eur: null          # null = gratuit / partage
+target_models: [claude, gpt, gemini]
+tested_on: []
+last_eval: null
+last_verdict: null       # PASS | FAIL
+published_at: null
