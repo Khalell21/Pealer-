@@ -1,0 +1,19 @@
+name: event-travel-planner
+title: Event & Travel Planner — journée romantique, vacances et devis
+status: ready            # draft | ready | published | retired
+target: "particuliers qui organisent une journée à deux, une lune de miel ou des vacances en famille"
+language: fr
+tags: [voyage, romantique, lune-de-miel, famille, budget, devis]
+price_eur: null
+target_models: [claude, gpt, gemini]
+tested_on: [simulation-claude-sans-web]
+last_eval: 2026-12-14
+last_verdict: PASS
+published_at: null
+history:
+  - version: v1
+    file: prompt.v1.md
+    note: "version d'origine de l'auteur"
+  - version: v2
+    file: prompt.md
+    note: "correction : honnêteté sans web, sécurité santé, calculs explicites, confidentialité, −16 % de longueur"
