@@ -5,3 +5,5 @@ logs/*
 # Ruflo runtime state (written by its hooks, never commit)
 .claude-flow/
 .swarm/
+.claude/proven-config.json
+.claude/.proven-config-version
