@@ -3,3 +3,7 @@
 ## [2026-12-15] ingest | Leçons pour écrire des prompts vendables
 - Disposition: New
 - Raw: raw/prompt-engineering/2026-12-14-event-travel-planner-evals.md
+
+## [2026-12-15] ingest | Rapport poids / puissance des outils
+- Disposition: New
+- Raw: raw/outils/2026-12-15-banc-essai-outils.md
