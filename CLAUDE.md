@@ -13,7 +13,7 @@ Ce fichier est la mémoire du harness : Claude le lit au début de chaque sessio
 ## Les 9 concepts, appliqués ici
 | # | Concept | Où ça vit |
 |---|---|---|
-| 01 | Boucle agentique | skill `/new-prompt` : plan → écrire → tester → corriger → recommencer |
+| 01 | Boucle agentique | skill `/new-prompt` : plan → écrire → tester → corriger → recommencer ; mémoire = `wiki/` (LLM Wiki) |
 | 02 | MCP | connecteurs claude.ai (Supabase, Vercel, PostHog, Firecrawl…) |
 | 03 | Multi-agents | `.claude/agents/` : researcher, prompt-writer, reviewer, evaluator |
 | 04 | AI Gateway | *à brancher* : Vercel AI Gateway (voir `docs/ROADMAP.md`) |
@@ -37,6 +37,12 @@ Propose, n'impose pas : une action qui publie, paie ou écrit à l'extérieur de
 - `evals/<nom>/results/` — résultats datés
 - `prompts/_template/`, `evals/_template/` — modèles à copier
 - `docs/BACKLOG.md` — idées et tâches ; `docs/ROADMAP.md` — ce qui reste à brancher
+- `raw/` — sources brutes, jamais modifiées ; `wiki/` — la mémoire du harness (skill `karpathy-llm-wiki`), `wiki/index.md` en point d'entrée
+
+## Mémoire (wiki)
+- Avant d'écrire ou de relire un prompt, lis `wiki/index.md` et les articles utiles : ce sont les leçons des prompts précédents.
+- Après chaque eval qui apprend quelque chose (échec, régression, correction qui marche), ingère le rapport dans le wiki avec le skill `karpathy-llm-wiki`.
+- Après chaque `/scout`, ingère les tendances retenues dans `wiki/tendances/`.
 
 ## Commandes
 - `/scout [thème]` — chercher des idées de prompts dans les tendances

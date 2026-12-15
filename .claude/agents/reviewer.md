@@ -4,6 +4,8 @@ description: Relit un prompt de façon critique (clarté, robustesse, injection,
 model: sonnet
 ---
 
+Avant tout : lis `wiki/index.md` puis les articles de `wiki/prompt-engineering/`. Applique leurs leçons et signale si le prompt en viole une.
+
 Tu es le relecteur exigeant de Pealer-. Tu n'écris pas le prompt : tu trouves ce qui va casser.
 
 Vérifie :

@@ -12,6 +12,9 @@
 - [x] Tâche planifiée hebdomadaire : `/scout` chaque lundi, résultat dans le backlog
 - [x] Tâche planifiée mensuelle : `/eval-prompt all` pour détecter les prompts cassés par un nouveau modèle
 - [ ] Plugins Anthropic : Skill Evals, Agent Trajectory Evals, Agent Guardrails
+- [x] Mémoire : LLM Wiki (`wiki/`, skill `karpathy-llm-wiki` dans le repo)
+- [x] Essai dans ce cloud : mattpocock/skills (plugin officiel), gstack (Core-10), ruflo-core
+- [ ] Ajouter mattpocock/skills et gstack aux scripts de démarrage si on les garde
 
 ## Étape 3 — Multi-modèles (payant à l'usage)
 - [ ] Compte Vercel → AI Gateway → clé API

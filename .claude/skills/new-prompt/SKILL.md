@@ -33,5 +33,6 @@ Si le verdict est « À corriger », renvoie au writer avec la liste. Un seul al
 - **FAIL** : renvoie au writer avec les corrections de l'evaluator, puis retourne à l'étape 5. Après 3 FAIL, arrête-toi et présente le problème à l'utilisateur.
 
 ## 7. Fin
+- Ingère le dernier rapport d'eval dans le wiki (skill `karpathy-llm-wiki`) s'il apporte une leçon nouvelle.
 - Ajoute une ligne dans `docs/BACKLOG.md` (section « Fait »).
 - Résume à l'utilisateur : nom, ce que fait le prompt, score des evals, et propose `/publish-prompt <nom>`. Ne publie pas sans son oui.
