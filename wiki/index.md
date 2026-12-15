@@ -15,3 +15,11 @@ Outils testés pour le harness et verdict poids / puissance.
 | Article | Summary | Updated |
 |---------|---------|---------|
 | [Rapport poids / puissance des outils](outils/rapport-poids-puissance.md) | Banc d'essai : wiki et gstack gardés, Matt Pocock et Ruflo à retirer | 2026-12-15 |
+
+## tendances
+
+Besoins et tendances repérés par /scout.
+
+| Article | Summary | Updated |
+|---------|---------|---------|
+| [Tendances : besoins de prompts, décembre 2026](tendances/scout-2026-12.md) | Voix et ton, contrôle des étapes, critique calibrée | 2026-12-15 |

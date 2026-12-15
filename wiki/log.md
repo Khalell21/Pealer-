@@ -7,3 +7,7 @@
 ## [2026-12-15] ingest | Rapport poids / puissance des outils
 - Disposition: New
 - Raw: raw/outils/2026-12-15-banc-essai-outils.md
+
+## [2026-12-15] ingest | Tendances : besoins de prompts, décembre 2026
+- Disposition: New
+- Raw: raw/tendances/2026-12-15-scout.md
