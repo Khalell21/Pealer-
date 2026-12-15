@@ -14,7 +14,8 @@
 - [ ] Plugins Anthropic : Skill Evals, Agent Trajectory Evals, Agent Guardrails
 - [x] Mémoire : LLM Wiki (`wiki/`, skill `karpathy-llm-wiki` dans le repo)
 - [x] Essai dans ce cloud : mattpocock/skills (plugin officiel), gstack (Core-10), ruflo-core
-- [ ] Ajouter mattpocock/skills et gstack aux scripts de démarrage si on les garde
+- [x] Verdict du banc d'essai (2026-12-15) : ruflo-core désinstallé ; gstack ajouté aux scripts ECC, Default et Safe (sans le pack navigateur : cdn.playwright.dev bloqué)
+- [x] mattpocock/skills en sommeil : installé mais désactivé. Réactiver : `claude plugin enable mattpocock-skills@claude-plugins-official`
 
 ## Étape 3 — Multi-modèles (payant à l'usage)
 - [ ] Compte Vercel → AI Gateway → clé API
