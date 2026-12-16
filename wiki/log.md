@@ -11,3 +11,7 @@
 ## [2026-12-15] ingest | Tendances : besoins de prompts, décembre 2026
 - Disposition: New
 - Raw: raw/tendances/2026-12-15-scout.md
+
+## [2026-12-16] ingest | Marché de la voix d'écriture (VoiceKeeper)
+- Disposition: New
+- Raw: raw/tendances/2026-12-16-marche-voicekeeper.md

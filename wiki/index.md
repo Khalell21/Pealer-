@@ -23,3 +23,4 @@ Besoins et tendances repérés par /scout.
 | Article | Summary | Updated |
 |---------|---------|---------|
 | [Tendances : besoins de prompts, décembre 2026](tendances/scout-2026-12.md) | Voix et ton, contrôle des étapes, critique calibrée | 2026-12-15 |
+| [Marché de la voix d'écriture (VoiceKeeper)](tendances/marche-voicekeeper.md) | Dictée et mail séparés, humanizers à éviter, nos manques à combler | 2026-12-16 |
