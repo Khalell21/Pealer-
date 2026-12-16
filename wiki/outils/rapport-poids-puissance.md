@@ -14,7 +14,7 @@ Règle de Pealer- : un outil n'est installé que s'il apporte plus qu'il ne coû
 - Le wiki n'ajoute pas de détection non plus, mais rend la relecture traçable (chaque problème relié à une leçon) et propose des cas de test : c'est un gain de qualité pour un coût faible.
 - Un outil dont le moteur ne démarre pas (Ruflo, MCP en échec) est du poids pur, et ses hooks ralentissent chaque commande.
 
-## Skills ajoutés le 2026-12-16
+## Skills ajoutés après le banc d'essai
 
 - prompt-master, unslop (design) et unslop-text sont légers : aucun hook, rien ne tourne tant qu'on ne les appelle pas.
 - BMAD n'est pas installé : il recouvre le harness et coûte des tokens.
