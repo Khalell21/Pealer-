@@ -15,6 +15,7 @@
 - [x] Mémoire : LLM Wiki (`wiki/`, skill `karpathy-llm-wiki` dans le repo)
 - [x] Essai dans ce cloud : mattpocock/skills (plugin officiel), gstack (Core-10), ruflo-core
 - [x] Verdict du banc d'essai (2026-12-15) : ruflo-core désinstallé ; gstack ajouté aux scripts ECC, Default et Safe (sans le pack navigateur : cdn.playwright.dev bloqué)
+- [ ] En essai dans ce cloud jusqu'au 2026-12-31 : prompt-master (candidat favori pour les scripts), unslop et unslop-text (à garder seulement pour les projets web, sites et SEO). Décision avant la fin de l'année.
 - [x] mattpocock/skills en sommeil : installé mais désactivé. Réactiver : `claude plugin enable mattpocock-skills@claude-plugins-official`
 
 ## Étape 3 — Multi-modèles (payant à l'usage)
