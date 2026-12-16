@@ -14,7 +14,7 @@ Outils testés pour le harness et verdict poids / puissance.
 
 | Article | Summary | Updated |
 |---------|---------|---------|
-| [Rapport poids / puissance des outils](outils/rapport-poids-puissance.md) | Banc d'essai : wiki et gstack gardés, Matt Pocock et Ruflo à retirer | 2026-12-15 |
+| [Rapport poids / puissance des outils](outils/rapport-poids-puissance.md) | Banc d'essai : wiki et gstack gardés, Ruflo retiré ; prompt-master, unslop et unslop-text ajoutés, BMAD écarté | 2026-12-16 |
 
 ## tendances
 

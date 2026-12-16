@@ -15,3 +15,7 @@
 ## [2026-12-16] ingest | Marché de la voix d'écriture (VoiceKeeper)
 - Disposition: New
 - Raw: raw/tendances/2026-12-16-marche-voicekeeper.md
+
+## [2026-12-16] ingest | Rapport poids / puissance des outils
+- Disposition: Updated
+- Raw: raw/outils/2026-12-16-skills-instagram.md
