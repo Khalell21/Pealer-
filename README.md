@@ -58,6 +58,10 @@ Copie le bloc du fichier dans un nouveau chat Claude, puis envoie tes photos et 
 
 Chaque prompt et la chaîne de skills ont été testés dans des instances Claude neuves, qui ne connaissaient que le prompt : cinq scénarios pour l'optimiseur d'habitat (débutant, expert, urgent, infos manquantes, demande dangereuse), et trois passages complets de la chaîne. Les défauts trouvés ont été corrigés avant publication.
 
+## Licence
+
+Les 10 skills de la chaîne Pealer et les prompts du dossier `prompts/` sont sous licence MIT (voir `LICENSE`) : tu peux les utiliser, les modifier et les partager librement, en gardant la mention de copyright. Les autres skills du dossier `.claude/skills/` viennent de packs tiers et restent sous la licence de leurs auteurs.
+
 ---
 
 ## English summary
@@ -66,3 +70,4 @@ Chaque prompt et la chaîne de skills ont été testés dans des instances Claud
 
 - **The Pealer chain**: 10 Claude Code skills that turn a rough idea into a tested, reusable prompt: `/prompt-master` → `/grill-me` → `/how-to` → `/personal-voice` → `/anti-ai` → `/opus` or `/fable` → `/essai` (test run in a fresh instance) → `/write-a-skill` → `/handoff`. Copy the 10 folders listed above from `.claude/skills/` into your project's `.claude/skills/` or into `~/.claude/skills/`.
 - **DIY home optimizer** (`prompts/habitat-diy/PROMPT.md`): a copy-paste prompt that helps someone redesign a room themselves, with Beginner, Expert and Urgent modes and built-in safety limits. French, designed for France.
+- **License**: the 10 Pealer skills and the prompts in `prompts/` are MIT-licensed (see `LICENSE`). Other skills in `.claude/skills/` come from third-party packs and keep their authors' licenses.
