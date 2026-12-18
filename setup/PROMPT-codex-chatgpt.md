@@ -27,7 +27,7 @@ grep -q "Think Before Coding" ~/.codex/AGENTS.md 2>/dev/null || \
 # 2. Skills (copiés dans ~/.agents/skills)
 add https://github.com/anthropics/skills -s frontend-design -s web-artifacts-builder -s webapp-testing
 add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill -s '*'
-add https://github.com/coreyhaines31/marketingskills -s cro -s seo-audit -s ai-seo
+add https://github.com/coreyhaines31/marketingskills -s '*'
 add https://github.com/CloudAI-X/threejs-skills -s '*'
 add https://github.com/greensock/gsap-skills -s '*'
 add https://github.com/zanwei/design-dna -s '*'
