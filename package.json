@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "Prompt Dealer, making prompt for my usage that I wanna share or sell maybe.",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test --trace off"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Khalell21/Pealer-.git"
