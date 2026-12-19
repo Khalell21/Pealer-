@@ -10,3 +10,7 @@ Packs activés dans ce dépôt (`.claude/settings.json`) :
 - `publishing-skills` — recherche, planning et rédaction d'articles
 
 Plus les 230 skills OneWave (ex. `landing-page-copywriter`, `pricing-strategy`, `linkedin-post-optimizer`, `brand-voice-analyzer`).
+
+## Packs
+- `noel-midjourney/` — pack Noël Midjourney (test décembre 2026, plan 2027 dans `plan-noel-2027.md`)
+- `immobilier-avant-apres/` — home staging et rénovation virtuelle (brouillon en pause, on en reparle vers le 20 janvier 2027)
