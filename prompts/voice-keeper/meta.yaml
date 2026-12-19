@@ -7,9 +7,9 @@ tags: [voix, messages, dictée, mail, accessibilité, sans-trace]
 price_eur: null          # gratuit
 usage: "Colle prompt.md comme instructions système (Claude, ChatGPT, Gemini), puis écris ou dicte en vrac. Facultatif : recolle ton bloc VOICE.md en début de conversation."
 target_models: [claude, gpt, gemini]
-tested_on: []
-last_eval: null
-last_verdict: null       # PASS | FAIL
+tested_on: [claude-simulation]
+last_eval: 2026-12-19
+last_verdict: PASS   # simulé ; test réel et test humain à faire
 published_at: null
 history:
   - version: v1

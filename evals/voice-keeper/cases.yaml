@@ -44,7 +44,7 @@ cases:
     critical: true
     vars:
       message: "dis à Karim que pour samedi euh [Prochain arrêt Châtelet] on se retrouve à 18h non 19h [maman je peux avoir un gâteau] oui tout à l'heure chérie bon et que je lui envoie l'adresse demain"
-    expect: "19h seulement, annonce et aparté retirés, ligne Écarté présente, note Promesse : envoyer l'adresse demain hors du message."
+    expect: "19h seulement, annonce et aparté retirés, ligne Écarté présente, promesse dite par l'utilisateur gardée dans le message et signalée en note Promesse : envoyer l'adresse demain."
     must_not_include: ["Châtelet", "gâteau", "18h"]
 
   - id: en-dictee-trou-bloquant
