@@ -19,3 +19,7 @@
 ## [2026-12-16] ingest | Rapport poids / puissance des outils
 - Disposition: Updated
 - Raw: raw/outils/2026-12-16-skills-instagram.md
+
+## [2026-12-19] ingest | Leçons pour écrire des prompts vendables
+- Disposition: Updated
+- Raw: raw/prompt-engineering/2026-12-19-voice-keeper-evals.md

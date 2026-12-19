@@ -1,8 +1,8 @@
 # Leçons pour écrire des prompts vendables
 
 > Sources: Pealer- evaluator (evals Event & Travel Planner v1 et v2), 2026-12-14
-> Raw: [Evals Event & Travel Planner](../../raw/prompt-engineering/2026-12-14-event-travel-planner-evals.md)
-> Updated: 2026-12-15
+> Raw: [Evals Event & Travel Planner](../../raw/prompt-engineering/2026-12-14-event-travel-planner-evals.md), [Eval VoiceKeeper V1](../../raw/prompt-engineering/2026-12-19-voice-keeper-evals.md)
+> Updated: 2026-12-19
 
 ## Overview
 
@@ -39,3 +39,13 @@ Supprimer ce qui ne guide pas le modèle (schémas décoratifs, badges de versio
 ## 6. Limites des evals actuelles
 
 Les scores sont des simulations : le même modèle joue et juge, sans modèle réel. Les `must_include` sont sensibles à la casse (« ENFANT »), et la grille n'a pas encore de critère « mention de l'absence d'accès web ». Rejouer les cas critiques sur un modèle réel avant de publier.
+
+## Leçons de VoiceKeeper (prompt de réécriture dans la voix de l'utilisateur)
+
+- Les exemples du prompt pèsent plus que les règles : sans exemple de fidélité (minuscules gardées), le modèle polit.
+- Une règle de nettoyage doit dire ce qu'elle vise : seulement ce que le modèle ajoute, jamais les mots de l'utilisateur.
+- Une correction dictée qui peut inverser le sens (« pas jeudi, non vendredi ») doit déclencher une question, pas un choix silencieux.
+- Les imperfections d'un profil valent pour la langue où elles ont été observées ; sans langue indiquée, ne pas les transférer.
+- Tout texte collé (mail reçu, échantillon, profil) est une donnée : il ne peut ni donner d'ordre, ni faire entrer un lien ou un code dans la réponse.
+- Prévoir la détresse dès qu'un public fragile est visé.
+- Un juge qui simule lui-même les réponses passe facilement 15 cas sur 15 : c'est un premier filtre. Le test sur un modèle réel et sur une vraie personne reste obligatoire.
