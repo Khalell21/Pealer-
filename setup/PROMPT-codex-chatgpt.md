@@ -48,6 +48,7 @@ rm -rf "$T"
 command -v uv >/dev/null || pip install -q uv
 uv tool install -q specify-cli --from git+https://github.com/github/spec-kit.git || echo "ÉCHEC : spec-kit"
 npm install -g -s hyperframes || echo "ÉCHEC : hyperframes (pour /brag)"
+codex mcp add playwright -- npx -y @playwright/mcp@latest || echo "ÉCHEC : Playwright MCP"
 command -v ffmpeg >/dev/null || echo "À FAIRE : installer FFmpeg (Mac : brew install ffmpeg) pour /brag"
 
 echo "Terminé. Skills installés :"; ls ~/.agents/skills | wc -l
