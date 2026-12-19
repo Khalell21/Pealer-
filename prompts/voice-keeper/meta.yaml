@@ -5,6 +5,7 @@ target: "ceux qui ont les idées, mais pas l'écrit (dyslexie, orthographe, lang
 language: [fr, en]
 tags: [voix, messages, dictée, mail, accessibilité, sans-trace]
 price_eur: null          # gratuit
+usage: "Colle prompt.md comme instructions système (Claude, ChatGPT, Gemini), puis écris ou dicte en vrac. Facultatif : recolle ton bloc VOICE.md en début de conversation."
 target_models: [claude, gpt, gemini]
 tested_on: []
 last_eval: null
@@ -13,4 +14,4 @@ published_at: null
 history:
   - version: v1
     file: prompt.md
-    note: "V1 : prompt système seul, sans outil ; périmètre selon docs/briefs/voice-keeper-concept.md"
+    note: "V1 corrigée après relecture ; prompt système seul, sans outil ; périmètre selon docs/briefs/voice-keeper-concept.md"
