@@ -1,7 +1,7 @@
 # VoiceKeeper : concept en cours (pas encore un brief)
 
 Statut : itération du concept, objectif « excellent » avant toute V1 et toute connexion.
-Échelle de l'utilisateur : juste bien → bien → très bien → excellent. Au 2026-12-19 : « on frôle l'excellent ».
+Échelle de l'utilisateur : juste bien → bien → très bien → excellent. Au 2026-12-19 : « excellent » sur le papier (« bravo, waouh »). Pour être à 100 % : prouver que ça marche sur 2 langues minimum, sur l'écrit, sur le verbalisé, et avec une vraie personne en test.
 
 ## Promesse
 « Dis-le mal. Il l'écrit comme toi, dans ton meilleur jour. »
@@ -19,7 +19,16 @@ Statut : itération du concept, objectif « excellent » avant toute V1 et toute
 - Trésors cachés : décodeur de mail reçu, bilan annuel, machine à remonter le temps, duel, mode discours, passeport, succès, archétypes.
 - Gratuit, open source, local, sans compte. Le cerveau (intention + voix) ; les muscles (dictée, connecteurs) sont empruntés.
 
-## Moment waouh (candidat)
+## Les trois pièces de l'excellent (validées)
+- Le but avant les mots : chaque message a un but (obtenir, refuser, apaiser, relancer, remercier, recadrer) ; une seule question si le but est flou ; relance proposée si pas de réponse.
+- Utile dès la première seconde : zéro configuration, le premier usage est la phase 1 ; les 10 phases deviennent un bonus.
+- Une âme : « Pour ceux qui ont les idées, mais pas l'écrit » (dyslexie, orthographe, langue non maternelle, difficulté à verbaliser, parents, artisans).
+- Preuve : le test à l'aveugle (un proche ne distingue plus le vrai message), qui sert d'eval et de vitrine.
+
+## Phrase du concept
+Tu parles en vrac, où tu veux, comme tu veux. Il comprend ce que tu veux obtenir, l'écrit avec ta voix, sans trace, et s'occupe de la suite.
+
+## Moment waouh
 Dictée dans le métro, coupée par l'enfant et les annonces → ton message, ta voix, sans le bruit ; promesse repérée et rappel créé ; à la réponse, la tienne est prête.
 
 ## Garde-fous

@@ -1,0 +1,16 @@
+name: voice-keeper
+title: VoiceKeeper - dis-le en vrac, il l'écrit avec ta voix
+status: draft            # draft | ready | published | retired
+target: "ceux qui ont les idées, mais pas l'écrit (dyslexie, orthographe, langue non maternelle, difficulté à verbaliser, parents, artisans)"
+language: [fr, en]
+tags: [voix, messages, dictée, mail, accessibilité, sans-trace]
+price_eur: null          # gratuit
+target_models: [claude, gpt, gemini]
+tested_on: []
+last_eval: null
+last_verdict: null       # PASS | FAIL
+published_at: null
+history:
+  - version: v1
+    file: prompt.md
+    note: "V1 : prompt système seul, sans outil ; périmètre selon docs/briefs/voice-keeper-concept.md"
