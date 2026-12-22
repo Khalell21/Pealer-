@@ -1,10 +1,9 @@
 // Edge Function : suppression de compte (exigence Apple 5.1.1(v) + RGPD art. 17).
 // Appelée depuis l'app avec le JWT de l'utilisateur. La service_role reste ICI, côté serveur.
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { withCors } from "../_shared/cors.ts";
 
-Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const authHeader = req.headers.get("Authorization");
@@ -43,11 +42,11 @@ Deno.serve(async (req) => {
   if (delError) return json({ error: "delete_failed" }, 500);
 
   return json({ deleted: true }, 200);
-});
+}));
 
 function json(body: unknown, status: number) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
   });
 }

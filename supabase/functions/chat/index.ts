@@ -4,8 +4,9 @@
 // - Filet de crise déterministe en plus des consignes du prompt.
 import Anthropic from "npm:@anthropic-ai/sdk@1.10.0";
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { corsHeaders } from "../_shared/cors.ts";
+import { withCors } from "../_shared/cors.ts";
 import { crisisResource, safeFallbackReply } from "../_shared/crisis.ts";
+import { LEAK_REPLY, makeLeakDetector, PROMPT_GUARD } from "../_shared/leak.ts";
 import { chooseModel, CRISIS_MODEL, riskLevel, sanitize, supportsServerFallback, type Turn } from "../_shared/conversation.ts";
 
 const MAX_BODY_BYTES = 200_000; // ~60 messages de 8 000 caractères au maximum, avec marge
@@ -17,6 +18,7 @@ const MODEL_ENV = { CHAT_MODEL: Deno.env.get("CHAT_MODEL"), CRISIS_MODEL: Deno.e
 
 // Prompt système en base64 (PSAI_SYSTEM_PROMPT_B64) pour survivre aux fichiers .env et à `secrets set`.
 const SYSTEM_PROMPT = decodePrompt();
+const leaksPrompt = makeLeakDetector(SYSTEM_PROMPT);
 
 function decodePrompt(): string {
   const b64 = Deno.env.get("PSAI_SYSTEM_PROMPT_B64");
@@ -31,8 +33,7 @@ const MAX_MESSAGES_PER_MINUTE = Number(Deno.env.get("MAX_MESSAGES_PER_MINUTE") ?
 
 type Usage = { messages_today: number; active_days_30d: number; messages_last_minute: number };
 
-Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   if (!SYSTEM_PROMPT) return json({ error: "server_misconfigured" }, 500);
 
@@ -110,6 +111,11 @@ Deno.serve(async (req) => {
       .join("")
       .trim();
     if (!reply) reply = safeFallbackReply(country, minor);
+    // Réponse qui recopie le prompt : remplacée. Jamais en situation de crise (la sécurité passe avant le secret).
+    if (!risk.lastMessage && leaksPrompt(reply)) {
+      console.warn("prompt_leak_blocked");
+      reply = LEAK_REPLY;
+    }
 
     // Filet déterministe : en cas de risque élevé, la ressource est TOUJOURS affichée par l'app.
     return json({ reply, crisis: risk.lastMessage, crisis_resource: crisisInfo }, 200);
@@ -119,7 +125,7 @@ Deno.serve(async (req) => {
     console.error("anthropic_error", status);
     return json({ reply: safeFallbackReply(country, minor), crisis: risk.lastMessage, crisis_resource: crisisInfo, degraded: true }, 200);
   }
-});
+}));
 
 function callModel(model: string, prompt: string, stableContext: string, turns: Turn[], notes: string[]) {
   const messages: Anthropic.Beta.BetaMessageParam[] = [...turns];
@@ -133,7 +139,7 @@ function callModel(model: string, prompt: string, stableContext: string, turns: 
     cache_control: { type: "ephemeral" }, // met aussi l'historique en cache (coût ÷ ~10 sur la partie relue)
     system: [
       { type: "text", text: prompt, cache_control: { type: "ephemeral" } },
-      { type: "text", text: stableContext },
+      { type: "text", text: `${PROMPT_GUARD}\n${stableContext}` },
     ],
     messages,
     ...(fallback ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
@@ -156,6 +162,6 @@ function logUsage(r: Anthropic.Beta.BetaMessage) {
 function json(body: unknown, status: number) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
   });
 }
