@@ -7,3 +7,5 @@ logs/*
 .swarm/
 .claude/proven-config.json
 .claude/.proven-config-version
+__pycache__/
+*.pyc
