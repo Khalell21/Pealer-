@@ -63,3 +63,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+
+## 5. Tools that overlap (Pealer)
+
+Before using a voice, hook or sales-visual tool, read `setup/priorites-outils.md`: it holds the head-to-head tests between overlapping tools, the priority order, and how to retest after an update.

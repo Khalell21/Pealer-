@@ -25,9 +25,10 @@ grep -q "Think Before Coding" ~/.codex/AGENTS.md 2>/dev/null || \
   curl -fsSL https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> ~/.codex/AGENTS.md
 
 # 2. Skills (copiés dans ~/.agents/skills)
-add https://github.com/anthropics/skills -s frontend-design -s web-artifacts-builder -s webapp-testing
+add https://github.com/anthropics/skills -s frontend-design -s web-artifacts-builder -s webapp-testing -s canvas-design
 add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill -s '*'
 add https://github.com/coreyhaines31/marketingskills -s '*'
+add https://github.com/charlie947/social-media-skills -s voice-builder -s hook-generator
 add https://github.com/CloudAI-X/threejs-skills -s '*'
 add https://github.com/greensock/gsap-skills -s '*'
 add https://github.com/zanwei/design-dna -s '*'
