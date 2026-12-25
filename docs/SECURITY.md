@@ -34,3 +34,6 @@ Avec les trois, un mail piégé peut lui faire envoyer des données à un inconn
 
 - Tester le prompt sur de vrais modèles (Claude, ChatGPT, Gemini) : quand le Gateway sera branché.
 - Test humain de VoiceKeeper avec de vrais échantillons.
+
+## Clonage de voix (pas encore construit)
+Interdit tant que ces six conditions ne sont pas toutes tenues : consentement lu en direct et vérifié, voix de l'utilisateur seulement, modèle local, filigrane vérifiable, aucun appel en direct, licence des poids vérifiée. Détail dans `docs/briefs/voice-keeper-vs-pros.md`.
