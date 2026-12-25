@@ -107,6 +107,7 @@ function makeStyles(C: Palette) {
 
     card: { backgroundColor: C.surface, borderRadius: 28, padding: 20, gap: 14, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line, ...shadow(C, 10, 40, 0.06) },
     cardTitle: { fontFamily: F.display, fontSize: 20, color: C.ink },
+    solidCard: { backgroundColor: C.surfaceStrong },
     point: { flexDirection: "row", gap: 12, alignItems: "flex-start" },
     pointIcon: { width: 32, height: 32, borderRadius: 12, backgroundColor: C.accentSoft, alignItems: "center", justifyContent: "center" },
     pointIconText: { fontSize: 13, color: C.accent, fontFamily: F.bold },

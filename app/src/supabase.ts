@@ -30,13 +30,15 @@ export type Profile = {
 };
 
 /** `notice` : message affiché par l'app elle-même (limite, erreur réseau) — jamais renvoyé à l'IA. */
-export type ChatTurn = { role: "user" | "assistant"; content: string; notice?: boolean };
+/** `hidden` : envoyé à l'IA mais pas affiché (ex. « commence la scène » du simulateur). */
+export type ChatTurn = { role: "user" | "assistant"; content: string; notice?: boolean; hidden?: boolean };
 
 export type ChatReply = {
   reply?: string;
   crisis?: boolean;
   crisis_resource?: string;
   degraded?: boolean;
+  exit_mode?: boolean;
   error?: string;
 };
 

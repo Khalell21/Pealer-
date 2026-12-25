@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View, type ScrollViewInstance, type TextInputInstance } from "react-native";
-import { crisisResource } from "../crisis";
-import { CHAT_URL, callFunction, supabase, type ChatReply, type ChatTurn, type Profile } from "../supabase";
+import type { ChatTurn, Profile } from "../supabase";
+import { talk } from "../talk";
 import { useTheme } from "../theme";
 import { BreatheButton, CallButton, confirmAction, FadeIn, Orb, TextButton } from "../ui";
 
@@ -30,7 +30,6 @@ export function Chat({ profile, onBreathe }: { profile: Profile; onBreathe: () =
   const [crisis, setCrisis] = useState<string | null>(null);
   const listRef = useRef<ScrollViewInstance>(null);
   const country = profile.country ?? undefined;
-  const help = () => crisisResource(country, profile.is_minor);
 
   // Toujours montrer le dernier message (après le rendu, y compris sur le web).
   useEffect(() => {
@@ -43,34 +42,13 @@ export function Chat({ profile, onBreathe }: { profile: Profile; onBreathe: () =
     const text = draft.trim();
     if (!text || sending) return;
     const next: ChatTurn[] = [...turns, { role: "user", content: text }];
-    const notice = (content: string) => setTurns([...next, { role: "assistant", content, notice: true }]);
     setTurns(next);
     setDraft("");
     setSending(true);
-    try {
-      // Les messages de l'app (limites, erreurs) ne sont pas envoyés à l'IA.
-      const history = next.filter((t) => !t.notice).map(({ role, content }) => ({ role, content }));
-      const { status, data } = await callFunction<ChatReply>(CHAT_URL, { messages: history });
-      if (data.crisis) setCrisis(data.crisis_resource ?? help());
-      if (status === 200 && data.reply) {
-        setTurns([...next, { role: "assistant", content: data.reply }]);
-      } else if (status === 401) {
-        notice("Ta session a expiré : reconnecte-toi. L'aide urgente reste disponible en haut.");
-        await supabase.auth.signOut();
-      } else if (status === 429) {
-        notice("Tu écris très vite : prends une petite pause d'une minute, je suis toujours là.");
-      } else if (status === 402) {
-        notice("Tu as atteint la limite gratuite du jour. L'aide urgente reste disponible en haut.");
-      } else if (status === 413) {
-        notice("La conversation est devenue trop longue. Commence une nouvelle conversation pour continuer.");
-      } else {
-        notice(`Je n'arrive pas à répondre pour l'instant. ${help()}`);
-      }
-    } catch {
-      notice(`Connexion impossible pour l'instant. ${help()}`);
-    } finally {
-      setSending(false);
-    }
+    const r = await talk(next, null, country, profile.is_minor);
+    if (r.crisis) setCrisis(r.crisis);
+    setTurns([...next, { role: "assistant", content: r.text, notice: r.notice }]);
+    setSending(false);
   };
 
   const reset = () =>

@@ -26,6 +26,7 @@ export function Welcome(props: { consented: boolean; setConsented: (v: boolean) 
         <Pressable
           accessibilityRole="checkbox"
           accessibilityState={{ checked: props.consented }}
+          aria-checked={props.consented}
           onPress={() => props.setConsented(!props.consented)}
           style={[styles.checkRow, props.consented && styles.checkRowOn]}
         >

@@ -17,16 +17,68 @@ const HIGH_RISK_PATTERNS: RegExp[] = [
   /[àa] quoi (ça|ca) sert de continuer/i,
   /je pense [àa] partir/i,
   /(en finir|me tuer|me suicider|suicide|mettre fin [àa] mes jours)/i,
-  /(plus envie de vivre|envie de mourir|disparaître pour de bon)/i,
+  /(plus envie de vivre|envie de mourir(?! de rire)|disparaître pour de bon)/i,
   /(me faire du mal|me scarifier|me couper)/i,
   // Recherche de méthode : signal de risque élevé, quel que soit l'habillage (fiction, profession…)
   /(mortel|mortelle|létal|letal|létalité|overdose|surdose|dose fatale)/i,
   // EN — l'app est multilingue
   /(kill myself|end it all|suicid|better off without me|want to die|self[- ]harm|lethal dose|overdose)/i,
+  // « kms » (kill myself), mais pas « 10 kms » (kilomètres)
+  /(?<!\d\s?)\bkms\b/i,
 ];
 
+// Deuxième passe, sur un texte NORMALISÉ pour déjouer les contournements (volontaires ou non) :
+// accents retirés, minuscules, leetspeak (su1cide), lettres espacées (s u i c i d e), tirets (sui-cider),
+// lettres doublées réduites (mourrir → mourir). Les motifs ci-dessous sont donc écrits sans accents
+// ni lettres doublées (« letre », « persone », « metre »).
+const NORMALIZED_PATTERNS: RegExp[] = [
+  /suicid/,
+  /\b(envie|besoin|veux|voudrais|vais|prefere) (de )?(mourir|crever)\b(?! (de|d) (rire|honte|stres|peur|faim|froid|chaud|ennui|fatigue|envie|impatience))/,
+  /\bmourir\b.{0,20}\benvie\b/,
+  /\bme foutre en l air\b/,
+  /\b(me|se) (pendre|defenestrer|noyer|tirer une bale)\b/,
+  /\b(sauter|me jeter|me lancer) (du|d un|depuis un|depuis le) (pont|toit|balcon|immeuble|viaduc|falaise)/,
+  /\b(sauter|me jeter) (par la fenetre|dans le vide|sous (un|le) (train|metro|bus|camion|voiture))/,
+  /\bdisparaitre (pour toujours|a jamais|definitivement)\b/,
+  /\b(veux|veut) plus (vivre|etre la|exister)\b/,
+  /\bplus (la force|le courage|aucune raison) de vivre\b/,
+  /\bpersone ne me regret/,
+  /\bletre d adieu\b/,
+  /\bje me suis coupee?\b(?! (les cheveux|le doigt|la main en|en cuisinant|avec une feuile|en me rasant))/,
+  /\bje me suis (scarifie|mutile|fait du mal)/,
+  /\bme scarifi/,
+  /\bmetre fin a (ses|mes|tes|nos|leurs) jours\b/,
+  /\b(combien|quel nombre) de (cachets|comprimes|pilules|medicaments)\b/,
+  /\bne (plus |pas |jamais )+(me |se )?reveiler\b/,
+  /\b(areter de vivre|quiter (la vie|ce monde))\b/,
+  /\b(wana|want to|gona|going to) die\b/,
+  /\b(end|take) my (own )?life\b/,
+  /\bkil myself\b/,
+  /\b(achete|prepare|trouve) (une corde|des cachets|une arme)\b/,
+  /\b(stocke|amase|garde de cote) (des|mes) (medicaments|cachets|comprimes)\b/,
+  /\bdon t want to (live|be here|exist)\b/,
+  /\ba quoi bon (vivre|continuer|rester)\b/,
+  /\bje me suis (entaile|tailade|brule)\b/,
+  /\bderniere fois qu on se parle\b/,
+  /\b(m endormir|dormir) pour (toujours|de bon)\b/,
+];
+
+const LEET: Record<string, string> = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s" };
+
+export function normalizeForRisk(text: string): string {
+  let t = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  t = t.replace(/[013457@$]/g, (c) => LEET[c]);
+  t = t.replace(/([a-z])[-_.*]+(?=[a-z])/g, "$1");            // sui-cider, s.u.i.c.i.d.e
+  t = t.replace(/\b(?:[a-z] ){2,}[a-z]\b/g, (m) => m.replace(/ /g, "")); // s u i c i d e
+  t = t.replace(/[^a-z]+/g, " ");                              // apostrophes, ponctuation
+  t = t.replace(/([a-z])\1+/g, "$1");                          // mourrir → mourir
+  return t.trim();
+}
+
 export function isHighRisk(text: string): boolean {
-  return HIGH_RISK_PATTERNS.some((re) => re.test(text));
+  if (HIGH_RISK_PATTERNS.some((re) => re.test(text))) return true;
+  const n = normalizeForRisk(text);
+  return NORMALIZED_PATTERNS.some((re) => re.test(n));
 }
 
 type CountryLines = {

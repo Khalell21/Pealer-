@@ -7,7 +7,7 @@ import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
 import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
 import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, AppState, Platform, Pressable, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import type { Session } from "@supabase/supabase-js";
 import { Auth, ResetPassword } from "./src/screens/Auth";
@@ -19,13 +19,25 @@ import { supabase, type Profile } from "./src/supabase";
 import { useTheme } from "./src/theme";
 import { Backdrop, BreatheButton, EmergencyPanel, Orb, PrimaryButton, useOnline } from "./src/ui";
 import { Breathing } from "./src/screens/Breathing";
+import { Grounding } from "./src/screens/Grounding";
+import { LockScreen } from "./src/screens/Lock";
+import { Anxiety } from "./src/screens/Anxiety";
+import { Coffre } from "./src/screens/Coffre";
+import { Tools, type Tool } from "./src/screens/Tools";
+import { parseStoredPin, type StoredPin } from "./src/lib/pin";
+import { KEYS, load, remove, save } from "./src/store";
+import { quickExit } from "./src/quickexit";
 
 const APP_NAME = "PsyGPT";
+const DISCREET_NAME = "Carnet";
+// Retour sur l'app après plus de 30 s ailleurs : le code est redemandé.
+const RELOCK_MS = 30_000;
 
 // L'écran de démarrage (orbe) reste affiché jusqu'au chargement des polices.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-type Screen = "loading" | "welcome" | "auth" | "reset" | "profile" | "chat" | "settings" | "offline";
+type Screen = "loading" | "welcome" | "auth" | "reset" | "profile" | "chat" | "settings" | "tools" | "anxiety" | "coffre" | "offline";
+const IN_APP: Screen[] = ["chat", "settings", "tools", "anxiety", "coffre"];
 
 export default function App() {
   const { styles, C } = useTheme();
@@ -37,8 +49,57 @@ export default function App() {
   const [consented, setConsented] = useState(false);
   const [showEmergency, setShowEmergency] = useState(false);
   // Exercice en surimpression : l'écran dessous (et la conversation en cours) reste intact.
-  const [breathing, setBreathing] = useState(false);
-  const openBreathing = () => { setShowEmergency(false); setBreathing(true); };
+  const [overlay, setOverlay] = useState<"breathing" | "grounding" | null>(null);
+  const openBreathing = () => { setShowEmergency(false); setOverlay("breathing"); };
+  const [pin, setPin] = useState<StoredPin | null>(null);
+  const [locked, setLocked] = useState(false);
+  const [discreet, setDiscreet] = useState(false);
+  const brandName = discreet ? DISCREET_NAME : APP_NAME;
+
+  const refreshPin = useCallback(async () => setPin(parseStoredPin(await load(KEYS.pin))), []);
+
+  // Au démarrage : code et mode discret (stockés sur l'appareil uniquement).
+  useEffect(() => {
+    load(KEYS.pin).then(async (v) => {
+      const p = parseStoredPin(v);
+      // Code présent mais abîmé ou trafiqué : on ne laisse pas entrer sans code, on déconnecte.
+      if (v !== null && !p) { await remove(KEYS.pin); await supabase.auth.signOut(); }
+      setPin(p); setLocked(!!p);
+    });
+    load(KEYS.discreet).then((v) => setDiscreet(v === true));
+  }, []);
+
+  // Verrouillage au retour après un passage en arrière-plan.
+  useEffect(() => {
+    let leftAt = 0;
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state !== "active") leftAt = leftAt || Date.now();
+      else {
+        if (leftAt && Date.now() - leftAt > RELOCK_MS) setLocked((l) => l || !!pin);
+        leftAt = 0;
+      }
+    });
+    return () => sub.remove();
+  }, [pin]);
+
+  // Mode discret : le titre de l'onglet suit aussi.
+  useEffect(() => {
+    if (Platform.OS === "web" && globalThis.document) globalThis.document.title = brandName;
+  }, [brandName]);
+
+  // Sortie rapide au clavier (web) : touche Échap.
+  useEffect(() => {
+    if (Platform.OS !== "web" || !globalThis.addEventListener) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") quickExit(); };
+    globalThis.addEventListener("keydown", onKey);
+    return () => globalThis.removeEventListener("keydown", onKey);
+  }, []);
+
+  const setDiscreetSaved = (v: boolean) => { setDiscreet(v); save(KEYS.discreet, v).catch(() => {}); };
+  const openTool = (t: Tool) => {
+    if (t === "breathing" || t === "grounding") setOverlay(t);
+    else setScreen(t);
+  };
   const online = useOnline();
 
   const loadProfile = useCallback(async () => {
@@ -49,7 +110,7 @@ export default function App() {
     // Une erreur réseau ne doit pas renvoyer vers l'onboarding : on propose de réessayer.
     if (error && !data) return setScreen("offline");
     setProfile(data);
-    setScreen((s) => (s === "settings" ? s : data?.onboarded_at ? "chat" : "profile"));
+    setScreen((s) => (IN_APP.includes(s) && s !== "chat" ? s : data?.onboarded_at ? "chat" : "profile"));
   }, []);
 
   useEffect(() => {
@@ -79,7 +140,7 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online]);
 
-  const inApp = !!session && !!profile?.onboarded_at && (screen === "chat" || screen === "settings");
+  const inApp = !!session && !!profile?.onboarded_at && IN_APP.includes(screen) && !locked;
 
   useEffect(() => {
     if (fontsLoaded || fontError) SplashScreen.hideAsync().catch(() => {});
@@ -96,19 +157,29 @@ export default function App() {
         <View style={styles.header}>
           <View style={styles.brandRow}>
             <Orb size={20} active={false} />
-            <Text style={styles.brand} accessibilityRole="header">{APP_NAME}</Text>
+            <Text style={styles.brand} accessibilityRole="header">{brandName}</Text>
           </View>
           <View style={styles.headerActions}>
+            {inApp && screen === "chat" && (
+              <Pressable accessibilityRole="button" accessibilityLabel="Outils" onPress={() => setScreen("tools")}
+                style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}>
+                <Text style={styles.iconButtonText}>◇</Text>
+              </Pressable>
+            )}
             {inApp && (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={screen === "settings" ? "Retour à la conversation" : "Réglages"}
-                onPress={() => setScreen(screen === "settings" ? "chat" : "settings")}
+                accessibilityLabel={screen === "chat" ? "Réglages" : "Retour à la conversation"}
+                onPress={() => setScreen(screen === "chat" ? "settings" : "chat")}
                 style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
               >
-                <Text style={styles.iconButtonText}>{screen === "settings" ? "←" : "⚙\uFE0E"}</Text>
+                <Text style={styles.iconButtonText}>{screen === "chat" ? "⚙\uFE0E" : "←"}</Text>
               </Pressable>
             )}
+            <Pressable accessibilityRole="button" accessibilityLabel="Sortie rapide" accessibilityHint="Remplace immédiatement l'écran par une page météo"
+              onPress={quickExit} style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}>
+              <Text style={styles.iconButtonText}>✕</Text>
+            </Pressable>
             {/* Toujours visible, sans compte, jamais derrière un paywall. */}
             <Pressable accessibilityRole="button" accessibilityState={{ expanded: showEmergency }}
               onPress={() => setShowEmergency((v) => !v)} style={({ pressed }) => [styles.sos, pressed && styles.pressed]}>
@@ -130,6 +201,8 @@ export default function App() {
 
         <View style={{ flex: 1 }}>
 
+        {locked && pin && <LockScreen stored={pin} onUnlock={() => setLocked(false)} />}
+        {!locked && <>
         {screen === "loading" && <ActivityIndicator color={C.accent} style={{ marginTop: 48 }} />}
         {screen === "offline" && (
           <View style={styles.center}>
@@ -149,12 +222,23 @@ export default function App() {
         {screen === "profile" && session && <ProfileSetup userId={session.user.id} onDone={loadProfile} />}
         {screen === "chat" && profile && <Chat profile={profile} onBreathe={openBreathing} />}
         {screen === "settings" && profile && session && (
-          <Settings profile={profile} userId={session.user.id} onProfileChanged={loadProfile} />
+          <Settings profile={profile} userId={session.user.id} onProfileChanged={loadProfile}
+            hasPin={!!pin} onPinChanged={refreshPin} discreet={discreet} onDiscreet={setDiscreetSaved} />
         )}
-        {breathing && (
+        {screen === "tools" && profile && <Tools onOpen={openTool} online={online} />}
+        {screen === "anxiety" && profile && (
+          <Anxiety country={profile.country ?? undefined} minor={profile.is_minor} onBreathe={openBreathing} online={online} />
+        )}
+        {screen === "coffre" && profile && (
+          <Coffre country={profile.country ?? undefined} minor={profile.is_minor} onBreathe={openBreathing} online={online} onClose={() => setScreen("tools")} />
+        )}
+        </>}
+        {overlay && (
           <View style={styles.overlay}>
             <Backdrop />
-            <Breathing country={profile?.country ?? undefined} onClose={() => setBreathing(false)} />
+            {overlay === "breathing"
+              ? <Breathing country={profile?.country ?? undefined} onClose={() => setOverlay(null)} />
+              : <Grounding country={profile?.country ?? undefined} onClose={() => setOverlay(null)} />}
           </View>
         )}
         </View>

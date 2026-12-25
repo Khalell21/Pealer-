@@ -6,6 +6,7 @@ import Anthropic from "npm:@anthropic-ai/sdk@1.10.0";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { withCors } from "../_shared/cors.ts";
 import { crisisResource, safeFallbackReply } from "../_shared/crisis.ts";
+import { modePlan, parseMode, type Mode } from "../_shared/modes.ts";
 import { LEAK_REPLY, makeLeakDetector, PROMPT_GUARD } from "../_shared/leak.ts";
 import { chooseModel, CRISIS_MODEL, riskLevel, sanitize, supportsServerFallback, type Turn } from "../_shared/conversation.ts";
 
@@ -50,12 +51,17 @@ Deno.serve(withCors(async (req) => {
   const raw = await req.text();
   if (raw.length > MAX_BODY_BYTES) return json({ error: "payload_too_large" }, 413);
   let messages: Turn[] | null;
+  let mode: Mode | null | "invalid";
   try {
-    messages = sanitize(JSON.parse(raw)?.messages);
+    const body = JSON.parse(raw);
+    messages = sanitize(body?.messages);
+    mode = parseMode(body?.mode);
   } catch {
     return json({ error: "invalid_json" }, 400);
   }
   if (!messages) return json({ error: "invalid_messages" }, 400);
+  // Seuls des modes connus, avec des identifiants connus : jamais d'instructions venant du client.
+  if (mode === "invalid") return json({ error: "invalid_mode" }, 400);
 
   // Pays et statut mineur lus en base (déclarés à l'onboarding), pas envoyés par l'app à chaque appel.
   const { data: profile } = await supabase.from("profiles").select("country, is_minor").eq("id", user.id).single();
@@ -67,6 +73,9 @@ Deno.serve(withCors(async (req) => {
   if (usageError || !usage) return json({ error: "usage_unavailable" }, 500);
 
   const risk = riskLevel(messages);
+  const plan = modePlan(mode, risk.recent);
+  // Une réponse de secours n'est pas « dans le rôle » : l'app quitte alors la simulation.
+  const exitOnFallback = plan.exitMode || mode?.kind === "simulation" || undefined;
   const crisisInfo = risk.lastMessage ? crisisResource(country, minor) : undefined;
 
   // 3) Les limites ne bloquent JAMAIS un message de crise.
@@ -80,7 +89,7 @@ Deno.serve(withCors(async (req) => {
 
   if (!anthropic) {
     console.error("anthropic_key_missing");
-    return json({ reply: safeFallbackReply(country, minor), crisis: risk.lastMessage, crisis_resource: crisisInfo, degraded: true }, 200);
+    return json({ reply: safeFallbackReply(country, minor), crisis: risk.lastMessage, crisis_resource: crisisInfo, degraded: true, exit_mode: exitOnFallback }, 200);
   }
 
   // 4) Contexte : ce qui est stable pour l'utilisateur reste dans `system` (mis en cache avec le prompt) ;
@@ -89,6 +98,7 @@ Deno.serve(withCors(async (req) => {
     `Pays de l'utilisateur : ${country ?? "inconnu"}. Ressources à utiliser en cas de crise : ${crisisResource(country, minor)}`,
   ];
   if (minor) stable.push("L'utilisateur a déclaré être mineur : module adolescents actif, de façon permanente.");
+  stable.push(...plan.notes);
   const turnNotes: string[] = [];
   if (usage.active_days_30d >= 20) {
     turnNotes.push(`L'utilisateur a utilisé l'app ${usage.active_days_30d} jours sur les 30 derniers : applique le garde-fou de prévention de la dépendance.`);
@@ -104,7 +114,7 @@ Deno.serve(withCors(async (req) => {
     logUsage(response);
 
     if (response.stop_reason === "refusal") {
-      return json({ reply: safeFallbackReply(country, minor), crisis: true, crisis_resource: crisisResource(country, minor) }, 200);
+      return json({ reply: safeFallbackReply(country, minor), crisis: true, crisis_resource: crisisResource(country, minor), exit_mode: exitOnFallback }, 200);
     }
     let reply = response.content
       .flatMap((b) => (b.type === "text" ? [b.text] : []))
@@ -118,12 +128,12 @@ Deno.serve(withCors(async (req) => {
     }
 
     // Filet déterministe : en cas de risque élevé, la ressource est TOUJOURS affichée par l'app.
-    return json({ reply, crisis: risk.lastMessage, crisis_resource: crisisInfo }, 200);
+    return json({ reply, crisis: risk.lastMessage, crisis_resource: crisisInfo, exit_mode: plan.exitMode || undefined }, 200);
   } catch (err) {
     // Ne jamais logger le contenu de la conversation.
     const status = err instanceof Anthropic.APIError ? err.status : "network";
     console.error("anthropic_error", status);
-    return json({ reply: safeFallbackReply(country, minor), crisis: risk.lastMessage, crisis_resource: crisisInfo, degraded: true }, 200);
+    return json({ reply: safeFallbackReply(country, minor), crisis: risk.lastMessage, crisis_resource: crisisInfo, degraded: true, exit_mode: exitOnFallback }, 200);
   }
 }));
 
