@@ -13,7 +13,7 @@ Les autres gardent ta **voix sonore** (le timbre) ou nettoient ta **dictée**. V
 | Narration (VoiceStudio) | **Écouter avant d'envoyer** : relire à l'oreille en marchant ou en conduisant, utile aux dyslexiques et aux malvoyants | fait (voix Claude) |
 | Modes de nettoyage (Superwhisper) | Les bras de la pieuvre (SMS, mail, code, littéraire…) choisis seuls selon le destinataire | dans le prompt |
 | Widget flottant, dicter partout | Raccourci clavier, app de bureau ou téléphone | plus tard (après le test humain) |
-| Doublage, traduction | **Parle à ta belle-famille dans sa langue** : ta façon de dire, dans l'autre langue | plus tard, avec la voix |
+| Doublage, traduction | **Parle à ta belle-famille dans sa langue** : le message dans sa langue avec ta façon de dire, sa traduction fidèle en français pour savoir ce que tu envoies, et l'écoute avec l'accent de la langue | fait (voix Claude ; ta voix clonée plus tard, sous conditions) |
 | Clonage de voix | **Ta voix gardée** (voir plus bas) | plus tard, sous conditions |
 | Voice design, musique | rien | hors sujet |
 | API, MCP, dossiers surveillés | Le prompt et VOICE.md sont déjà portables | plus tard |
