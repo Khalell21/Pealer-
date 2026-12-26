@@ -37,3 +37,12 @@ Avec les trois, un mail piégé peut lui faire envoyer des données à un inconn
 
 ## Clonage de voix (pas encore construit)
 Interdit tant que ces six conditions ne sont pas toutes tenues : consentement lu en direct et vérifié, voix de l'utilisateur seulement, modèle local, filigrane vérifiable, aucun appel en direct, licence des poids vérifiée. Détail dans `docs/briefs/voice-keeper-vs-pros.md`.
+
+## Avant de quitter claude.ai pour notre propre hébergement
+Les cinq factures cachées d'une appli « vibe-codée » (source : vidéo partagée le 2026-12-26, chiffres non vérifiés). Aucune ne touche l'appli actuelle : la page sur claude.ai n'a ni hébergement payant, ni base de données, ni SMS, ni fonction serveur. Chacune devient obligatoire le jour où on passe à notre propre pile (Cloudflare, Supabase ou Neon, Resend, Vercel…) :
+1. **Bande passante et attaques DDoS** : plafond de dépense ferme et limite de requêtes chez chaque hébergeur, pas seulement une alerte de budget, qui ne bloque rien.
+2. **Accessibilité** : navigation complète au clavier, un texte alternatif pour chaque image, un contraste d'au moins 4,5:1. L'appli actuelle est vérifiée le 2026-12-26 : elle n'a pas d'image, tous ses champs ont un nom lisible par les lecteurs d'écran, et le bouton orange a été foncé pour passer de 3,35:1 à 4,84:1.
+3. **Base de données ouverte** : RLS (sécurité par ligne) activée sur chaque table Supabase avant la première ligne. La clé publique du navigateur ne doit jamais donner accès aux données d'un autre.
+4. **SMS et mails sans accord** : accord écrit avant chaque envoi. De toute façon, VoiceKeeper n'envoie rien lui-même (règle « il prépare, tu envoies »).
+5. **Fonction qui se relance elle-même** : aucun déclencheur qui écrit dans ce qu'il surveille ; plafonds d'appels et de lecture.
+
