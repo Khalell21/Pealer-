@@ -44,6 +44,11 @@ Propose, n'impose pas : une action qui publie, paie ou écrit à l'extérieur de
 - Après chaque eval qui apprend quelque chose (échec, régression, correction qui marche), ingère le rapport dans le wiki avec le skill `karpathy-llm-wiki`.
 - Après chaque `/scout`, ingère les tendances retenues dans `wiki/tendances/`.
 
+## Skills créatifs installés (2026-12-28, licence MIT)
+- `antialgorithm` — écarte l'idée moyenne (noms, visuels, accroches). Source : mankidev/antialgorithm.
+- `cartoon-3d-short` + `captions` — Reels verticaux animés (three.js + Remotion) et sous-titres mot à mot. Source : fahniazz/shorts-studio-skills. Voix off : Kokoro (gratuit), jamais ElevenLabs sans accord.
+- Exemple : `marketing/voice-keeper-teaser/`.
+
 ## Commandes
 - `/scout [thème]` — chercher des idées de prompts dans les tendances
 - `/new-prompt "<idée>"` — boucle complète jusqu'à un prompt prêt
