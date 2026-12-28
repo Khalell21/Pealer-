@@ -6,7 +6,8 @@ out, sr_all, t, words = [], 24000, 0.0, []
 for i, line in enumerate(lines):
     a, sr = k.create(line, voice="ff_siwis", speed=1.0, lang="fr-fr")
     nz = np.where(np.abs(a) > 0.01)[0]
-    a = a[max(nz[0]-240,0):nz[-1]+480]
+    a = a[max(nz[0]-480,0):nz[-1]+2400].copy()
+    f = int(0.012 * sr); r = np.linspace(0, 1, f, dtype=a.dtype); a[:f] *= r; a[-f:] *= r[::-1]
     d = len(a) / sr
     ws = line.split(); tot = sum(len(w) + 1 for w in ws); c = 0
     for w in ws:

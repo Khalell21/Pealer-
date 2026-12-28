@@ -38,12 +38,23 @@ const person = () => card(220, 420, (c) => {
 });
 
 const LETTER = ['Bonsoir Madame Martin,', '', 'le loyer partira vendredi,', 'pas demain. Pardon pour', 'le retard, je m\'en occupe.', '', 'Samir'];
-const letter = (shown: number) => card(520, 400, (c, W, H) => {
+function drawLetter(c: CanvasRenderingContext2D, W: number, H: number, shown: number) {
+  c.clearRect(0, 0, W, H);
   c.fillStyle = '#fff'; rr(c, 2, 2, W - 4, H - 4, 16); c.fill();
   c.fillStyle = PAPER; rr(c, 12, 12, W - 24, H - 24, 10); c.fill();
   c.fillStyle = INK; c.font = '500 30px Georgia, serif'; c.textBaseline = 'top';
   let n = shown; LETTER.forEach((l, i) => { const k = Math.max(0, Math.min(l.length, n)); n -= l.length; c.fillText(l.slice(0, k), 44, 40 + i * 46); });
-});
+}
+function useLetter(shown: number) {
+  const ref = useMemo(() => {
+    const s = 4, cv = document.createElement('canvas'); cv.width = 520 * s; cv.height = 400 * s;
+    const ctx = cv.getContext('2d')!; ctx.scale(s, s);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    return {ctx, tex};
+  }, []);
+  drawLetter(ref.ctx, 520, 400, shown); ref.tex.needsUpdate = true;
+  return ref.tex;
+}
 
 const SCRAPS = ['euh…', 'le loyer', 'demain', 'non', 'vendredi', 'désolé'];
 const scrapStart = (k: number) => { const ws = data.words.filter(w => w.line === 1); return ws[Math.min(ws.length - 1, [1, 3, 4, 5, 6, 7][k])].s; };
@@ -53,15 +64,14 @@ const Scene: React.FC<{t: number}> = ({t}) => {
   const scraps = useMemo(() => SCRAPS.map(scrap), []);
   const L2 = lineStart(2), L3 = lineStart(3), L4 = lineStart(4), L5 = lineStart(5);
   const shown = Math.floor(interpolate(t, [L2 + 0.9, L3 + 1.6], [0, LETTER.join('').length], clamp));
-  const letterTex = useMemo(() => letter(shown), [shown]);
+  const letterTex = useLetter(shown);
   const idle = Math.sin(t * 2.2) * 0.04;
   const gather = interpolate(t, [L2, L2 + 1.0], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
   const letterIn = interpolate(t, [L2 + 0.6, L2 + 1.3], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.4))});
-  const fade = interpolate(t, [L5 - 0.2, L5 + 0.4], [1, 0], clamp);
   return (
     <>
       <ambientLight intensity={0.75} />
-      <directionalLight position={[3, 6, 5]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]} />
+      <directionalLight position={[3, 6, 5]} intensity={1.6} castShadow shadow-mapSize={[1024, 1024]} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.2, 0]} receiveShadow>
         <planeGeometry args={[30, 30]} /><meshStandardMaterial color={'#e9dcc4'} roughness={1} />
       </mesh>
@@ -70,7 +80,7 @@ const Scene: React.FC<{t: number}> = ({t}) => {
         <mesh key={i} position={[-4.5 + i * 1.5, 3.2 + (i % 2) * 0.3, -2.9]}>
           <circleGeometry args={[0.05 + (i % 3) * 0.02, 16]} /><meshBasicMaterial color={'#ffe9a8'} />
         </mesh>))}
-      <mesh position={[-1.3, -0.15 + idle, 0]} rotation={[0, 0, idle * 0.5]} castShadow scale={fade}>
+      <mesh position={[-1.3, -0.15 + idle, 0]} rotation={[0, 0, idle * 0.5]} castShadow>
         <planeGeometry args={[2.2 * 0.9, 4.2 * 0.9]} /><meshStandardMaterial map={people} emissive={'#fff'} emissiveMap={people} emissiveIntensity={0.25} transparent alphaTest={0.5} side={THREE.DoubleSide} />
       </mesh>
       {scraps.map((s, k) => {
@@ -87,7 +97,7 @@ const Scene: React.FC<{t: number}> = ({t}) => {
             <planeGeometry args={[s.w / 100, 0.7]} /><meshStandardMaterial map={s.tex} emissive={'#fff'} emissiveMap={s.tex} emissiveIntensity={0.35} transparent alphaTest={0.5} />
           </mesh>);
       })}
-      <mesh position={[1.15, 1.6 + Math.sin(t * 1.5) * 0.03, 0.5]} rotation={[0, (1 - letterIn) * 1.2, -0.03]} scale={letterIn * fade} castShadow>
+      <mesh position={[1.15, 1.6 + Math.sin(t * 1.5) * 0.03, 0.5]} rotation={[0, (1 - letterIn) * 1.2, -0.03]} scale={Math.max(letterIn, 0.001)} visible={letterIn > 0.01} castShadow>
         <planeGeometry args={[5.2 * 0.6, 4.0 * 0.6]} /><meshStandardMaterial map={letterTex} emissive={'#fff'} emissiveMap={letterTex} emissiveIntensity={0.4} transparent alphaTest={0.5} />
       </mesh>
     </>
@@ -115,14 +125,14 @@ const Caption: React.FC<{t: number}> = ({t}) => {
 
 const EndCard: React.FC<{t: number}> = ({t}) => {
   const L5 = lineStart(5);
-  const o = interpolate(t, [L5 - 0.1, L5 + 0.5], [0, 1], clamp);
+  const o = interpolate(t, [L5 - 0.15, L5 + 0.3], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
   const send = lineStart(4);
   const btn = interpolate(t, [send, send + 0.4, send + 0.8, send + 1.0], [0, 1, 1, 0.92], clamp);
   const pressed = t > send + 1.0 && t < L5;
   return <>
     {t > send && t < L5 && <div style={{position: 'absolute', top: '58%', left: '50%', transform: `translate(-50%,-50%) scale(${pressed ? 0.94 : btn})`,
       background: ACCENT, color: '#fff', fontFamily: 'Georgia, serif', fontSize: 54, padding: '22px 64px', borderRadius: 999, boxShadow: pressed ? '0 2px 0 #7a1d0c' : '0 10px 0 #7a1d0c'}}>Envoyer</div>}
-    <AbsoluteFill style={{background: PAPER, opacity: o, alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 30}}>
+    <AbsoluteFill style={{zIndex: 10, background: PAPER, opacity: o, alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 30}}>
       <div style={{fontFamily: 'Georgia, serif', fontSize: 112, color: INK, letterSpacing: -2}}>VoiceKeeper</div>
       <div style={{fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: 52, color: ACCENT}}>Dis-le mal. Il l'écrit comme toi.</div>
     </AbsoluteFill>
@@ -133,9 +143,9 @@ export const Teaser: React.FC = () => {
   const f = useCurrentFrame(), {width, height} = useVideoConfig(), t = f / 30;
   return (
     <AbsoluteFill style={{background: NIGHT}}>
-      <ThreeCanvas width={width} height={height} shadows camera={{position: [0, 1.4, 13.5], fov: 42}}>
+      {t < lineStart(5) + 0.3 && <ThreeCanvas width={width} height={height} shadows gl={{preserveDrawingBuffer: true, antialias: true}} camera={{position: [0, 1.4, 13.5], fov: 42}}>
         <Scene t={t} />
-      </ThreeCanvas>
+      </ThreeCanvas>}
       <EndCard t={t} />
       <Caption t={t} />
       <Audio src={staticFile('voice.wav')} />

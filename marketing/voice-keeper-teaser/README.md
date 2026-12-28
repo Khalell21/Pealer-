@@ -6,9 +6,14 @@ Voix : Kokoro (gratuit, local), voix `ff_siwis`. Aucun service payant.
 ## Refaire la vidéo
 ```sh
 npm ci
-python3 tools/voice.py tools/lines.json public/voice.wav public/words.json   # besoin de kokoro-onnx + modèles dans /root/kokoro
-npx remotion render src/index.ts Teaser out/VoiceKeeper-teaser.mp4 \
-  --browser-executable=/opt/pw-browsers/chromium --gl=swangle
+python3 tools/voice.py tools/lines.json public/voice.wav public/words.json   # kokoro-onnx + modèles dans /root/kokoro
+ffmpeg -i public/voice.wav -af "adeclick,highpass=f=70,lowpass=f=11500,loudnorm=I=-14:TP=-1.5:LRA=7" -ar 48000 out/voice_clean.wav
+npx remotion render src/index.ts Teaser out/frames --sequence --image-format=png \
+  --browser-executable=/opt/pw-browsers/chromium --gl=swangle --concurrency=2
+python3 tools/fix_frames.py out/frames      # refait les images noires ou abîmées (rendu 3D logiciel)
+ffmpeg -framerate 30 -i out/frames/element-%03d.png -i out/voice_clean.wav -c:v libx264 -crf 18 \
+  -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart out/VoiceKeeper-teaser.mp4
 ```
-`public/voice.wav` n'est pas versionné : il se régénère avec la commande voix.
-Le minutage des mots est estimé phrase par phrase (pas d'alignement Whisper : le modèle n'est pas téléchargeable depuis ce cloud).
+Pourquoi pas un simple `remotion render` en mp4 : sans carte graphique, le rendu 3D rate parfois une image (image noire = « flash » à l'écran). On rend en images, on contrôle chacune, puis on monte.
+Ne jamais réduire un objet 3D à une taille nulle : le moteur décroche et l'image se casse.
+`public/voice.wav` n'est pas versionné. Le minutage des mots est estimé phrase par phrase (pas d'alignement Whisper ici).
