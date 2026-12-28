@@ -46,7 +46,7 @@ Propose, n'impose pas : une action qui publie, paie ou écrit à l'extérieur de
 
 ## Skills créatifs installés (2026-12-28, licence MIT)
 - `antialgorithm` — écarte l'idée moyenne (noms, visuels, accroches). Source : mankidev/antialgorithm.
-- `cartoon-3d-short` + `captions` — Reels verticaux animés (three.js + Remotion) et sous-titres mot à mot. Source : fahniazz/shorts-studio-skills. Voix off : Kokoro (gratuit), jamais ElevenLabs sans accord.
+- `cartoon-3d-short` + `captions` — Reels verticaux animés (three.js + Remotion) et sous-titres mot à mot. Source : fahniazz/shorts-studio-skills. Voix off française : Piper `fr_FR-siwis` (gratuit, local ; Kokoro sonne faux en français), jamais ElevenLabs sans accord.
 - Exemple : `marketing/voice-keeper-teaser/`.
 
 ## Commandes
