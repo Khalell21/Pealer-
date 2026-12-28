@@ -15,11 +15,11 @@ jobs:
           python-version: "3.12"
       - name: Tests du nettoyeur zéro trace
         working-directory: prompts/voice-keeper/tools
-        run: python -I -m unittest -v test_zero_trace
+        run: python -m unittest -v test_zero_trace
       - name: L'appli construite est à jour avec le prompt
         working-directory: prompts/voice-keeper/app
         run: |
-          python -I build.py
+          python build.py
           git diff --exit-code -- voicekeeper.html || (echo "voicekeeper.html n'est pas à jour : lance python3 build.py" && exit 1)
       - name: Aucun secret évident dans le repo
         run: |
