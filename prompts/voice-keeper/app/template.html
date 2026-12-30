@@ -1,46 +1,47 @@
-<title>VoiceKeeper</title>
-<meta name="claude:search" content="Un outil pour dicter ou coller un message brouillon, l'écrire dans la langue du destinataire et l'écouter, ou répondre à un message ou un vocal reçu, et le récupérer réécrit dans sa propre voix, prêt à copier. On parle ou on tape à gauche, le message propre apparaît à droite avec des notes courtes, et un profil de voix reste dans le navigateur. Assistant d'écriture, réécriture de messages, dictée vocale.">
+<title>Au propre</title>
+<meta name="claude:search" content="Au propre : un outil pour dicter ou coller un message brouillon, l'écrire dans la langue du destinataire et l'écouter, ou répondre à un message ou un vocal reçu, et le récupérer réécrit dans sa propre voix, prêt à copier. On parle ou on tape à gauche, le message propre apparaît à droite avec des notes courtes, et un profil de voix reste dans le navigateur. Assistant d'écriture, réécriture de messages, dictée vocale.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Playwrite+FR+Moderne&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101116);--ink:light-dark(#141414,#f1f0ec);--soft:light-dark(#5d5d66,#a9a9b4);--line:light-dark(#e4e2dc,#2b2c35);--card:light-dark(#f6f5f1,#181920);--acc:#ff4a2b;--acc-ink:#ffffff;--blue:light-dark(#3b3bd6,#8f8ff7);--warn:light-dark(#8a3b00,#ffb380);--warn-bg:light-dark(#fff1e6,#2a1d14)}
+/* Identité Au propre (brand/au-propre) : papier blanc, lignes Seyès, encre bleue, marge rouge réservée à la copie, stylo rouge pour les alertes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#151722);--ink:light-dark(#1d2233,#e8e9f2);--soft:light-dark(#5a5f75,#a9acc0);--line:light-dark(#dcd8f0,#34325a);--card:light-dark(#f7f6fc,#1c1e2c);--acc:#e8413c;--blue:light-dark(#2a4fa8,#8fb0ff);--blue-ink:light-dark(#ffffff,#10172e);--warn:light-dark(#c8102e,#ff8f8f);--warn-bg:light-dark(#fff3f4,#2b1619)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 claude-header{display:flex;align-items:center;gap:12px;min-height:44px}
-.brand{font:700 20px/1 "Familjen Grotesk",system-ui,sans-serif;display:flex;align-items:center;gap:10px;margin-right:auto}
-.dot{width:14px;height:14px;border-radius:50%;background:var(--acc)}
-h1{font:700 clamp(32px,5vw,52px)/1.05 "Familjen Grotesk",system-ui,sans-serif;margin:18px 0 6px;max-width:16ch}
+.brand{font:400 22px/1.6 "Playwrite FR Moderne",cursive;color:var(--blue);display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{border-radius:7px;flex:none;box-shadow:0 1px 4px rgb(30 30 60/.2)}
+h1{font:700 clamp(32px,5vw,52px)/1.05 "Atkinson Hyperlegible",system-ui,sans-serif;margin:18px 0 6px;max-width:16ch}
 .lede{color:var(--soft);margin:0;max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:24px}
 .pane{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
 label{font-weight:600;font-size:14px}
-textarea,input{width:100%;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea,input{width:100%;font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 textarea{resize:vertical}
 #in{min-height:200px}
 textarea:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button{font:600 16px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button.go{background:#d4361b;border-color:#d4361b;color:#fff}
+button{font:700 16px/1 "Atkinson Hyperlegible",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
 button:disabled{opacity:.5;cursor:default}
 #mic{width:64px;height:64px;padding:0;display:grid;place-items:center;background:var(--ink);color:var(--bg);border:0}
-#mic.on{background:var(--acc);animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 25%,transparent)}}
+#mic.on{background:var(--blue);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--blue) 25%,transparent)}}
 @media (prefers-reduced-motion:reduce){#mic.on{animation:none}}
 #ghost{color:var(--soft);font-style:italic;min-height:1.5em}
-.msg{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+.msg{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:16px 16px 16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
 .msgbox{display:flex;flex-direction:column;gap:8px}
 #notes{color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .empty{color:var(--soft);border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center}
-.warn{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:14px}
+.warn{background:var(--warn-bg);color:var(--warn);border-left:3px solid var(--warn);border-radius:12px;padding:10px 14px;font-size:15px}
 .small{font-size:13px;color:var(--soft)}
 #recv,#lex{min-height:90px;margin-top:8px}
-select{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 180px}
+select{font:16px "Atkinson Hyperlegible",system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 180px}
 .tr{font-size:14px;color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
 #voice{min-height:160px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
 details{background:var(--card);border-radius:18px;padding:16px 20px}
@@ -50,7 +51,7 @@ ul.trust li{margin:4px 0}
 </style>
 
 <div class="band"><div class="wrap">
-<claude-header><span class="brand"><span class="dot"></span>VoiceKeeper</span></claude-header>
+<claude-header><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="30" height="30" aria-hidden="true" focusable="false"><defs><clipPath id="apc"><rect width="1024" height="1024" rx="229.0688"/></clipPath></defs><g clip-path="url(#apc)"><rect width="1024" height="1024" fill="#ffffff"/><line x1="0" y1="55.23" x2="1024" y2="55.23" stroke="#c9c3ea" stroke-width="10.86"/><line x1="0" y1="365.54" x2="1024" y2="365.54" stroke="#c9c3ea" stroke-width="10.86"/><line x1="0" y1="675.84" x2="1024" y2="675.84" stroke="#9d94d6" stroke-width="18.62"/><line x1="0" y1="986.14" x2="1024" y2="986.14" stroke="#c9c3ea" stroke-width="10.86"/><line x1="204.8" y1="0" x2="204.8" y2="1024" stroke="#e8413c" stroke-width="27.93"/><path d="M561.6484848484849 686.390303030303Q530.6181818181818 686.390303030303 507.6557575757576 668.7030303030303Q484.6933333333334 651.0157575757576 472.5915151515152 617.8133333333333Q460.48969696969704 584.6109090909091 460.48969696969704 537.4448484848485Q460.48969696969704 505.1733333333334 466.3854545454546 476.93575757575763Q472.28121212121215 448.69818181818187 483.7624242424243 426.0460606060607Q495.2436363636364 403.39393939393943 512.3103030303031 387.25818181818187Q529.3769696969697 371.1224242424243 551.4084848484849 362.43393939393945Q573.44 353.74545454545455 600.7466666666667 353.74545454545455Q621.8472727272728 353.74545454545455 639.8448484848485 358.089696969697Q657.8424242424243 362.43393939393945 676.4606060606061 372.3636363636364V371.1224242424243Q676.4606060606061 364.2957575757576 683.2872727272728 360.26181818181817Q690.1139393939395 356.2278787878788 703.1466666666668 356.2278787878788Q716.8000000000001 356.2278787878788 723.6266666666668 360.26181818181817Q730.4533333333334 364.2957575757576 730.4533333333334 372.3636363636364V610.0557575757576Q730.4533333333334 620.6060606060606 731.6945454545455 626.8121212121212Q732.9357575757576 633.0181818181818 735.7284848484849 635.5006060606061Q738.5212121212121 637.9830303030303 743.4860606060606 637.9830303030303Q748.4509090909091 637.9830303030303 752.1745454545455 634.88Q755.8981818181819 631.7769696969697 760.2424242424242 624.9503030303031Q764.5866666666667 618.1236363636364 769.5515151515152 606.9527272727273Q772.0339393939394 601.3672727272727 777.619393939394 599.5054545454545Q783.2048484848485 597.6436363636363 791.2727272727273 601.3672727272727Q799.9612121212122 604.4703030303031 803.9951515151515 610.0557575757575Q808.0290909090909 615.6412121212121 804.9260606060607 623.0884848484849Q799.3406060606061 639.8448484848485 789.7212121212121 654.1187878787879Q780.1018181818182 668.3927272727273 767.0690909090908 677.3915151515151Q754.0363636363636 686.390303030303 736.659393939394 686.390303030303Q721.7648484848485 686.390303030303 710.5939393939394 681.7357575757576Q699.4230303030304 677.0812121212122 691.6654545454546 668.0824242424243Q683.9078787878789 659.0836363636364 680.1842424242425 646.3612121212121Q676.4606060606061 633.6387878787879 676.4606060606061 618.1236363636364Q676.4606060606061 607.5733333333334 676.4606060606061 596.0921212121212Q676.4606060606061 584.6109090909091 676.4606060606061 573.44Q665.289696969697 609.4351515151516 647.6024242424244 634.569696969697Q629.9151515151516 659.7042424242425 608.1939393939394 673.0472727272727Q586.4727272727273 686.390303030303 561.6484848484849 686.390303030303ZM515.1030303030303 536.8242424242425Q515.1030303030303 565.3721212121212 520.3781818181819 588.0242424242424Q525.6533333333334 610.6763636363637 538.0654545454546 623.709090909091Q550.4775757575758 636.7418181818182 570.9575757575758 636.7418181818182Q593.9200000000001 636.7418181818182 614.7103030303031 613.158787878788Q635.5006060606061 589.5757575757576 651.6363636363636 547.0642424242425Q667.7721212121212 504.55272727272734 676.4606060606061 446.83636363636367V420.77090909090913Q657.2218181818182 410.2206060606061 640.4654545454546 406.1866666666667Q623.709090909091 402.1527272727273 609.4351515151516 402.1527272727273Q591.4375757575758 402.1527272727273 576.5430303030304 407.73818181818183Q561.6484848484849 413.3236363636364 550.1672727272728 424.49454545454546Q538.6860606060607 435.66545454545457 530.9284848484849 451.8012121212122Q523.1709090909092 467.93696969696975 519.1369696969698 489.3478787878788Q515.1030303030303 510.75878787878787 515.1030303030303 536.8242424242425Z" fill="#2a4fa8"/></g></svg>au propre</span></claude-header>
 <h1>Dis-le mal. Il l'écrit comme toi.</h1>
 <p class="lede">Dicte ou colle ton brouillon, même en vrac. Tu récupères un message propre, dans ta voix, prêt à copier. Il prépare, tu envoies.</p>
 
@@ -69,7 +70,7 @@ ul.trust li{margin:4px 0}
     </select></div>
   <div class="row">
     <button id="mic" type="button" aria-label="Dicter" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 17v4" stroke="currentColor" stroke-width="2"/></svg></button>
-    <button id="go" class="go" type="button">Écrire comme moi</button>
+    <button id="go" class="go" type="button">Mettre au propre</button>
     <button id="reset" type="button">Nouveau message</button>
   </div>
   <div id="inwarn" class="warn" hidden></div>
@@ -77,8 +78,8 @@ ul.trust li{margin:4px 0}
 </section>
 
 <section class="pane" aria-labelledby="l-out">
-  <label id="l-out">Ton message</label>
-  <div id="out"><div class="empty">Ton message apparaîtra ici, prêt à copier.</div></div>
+  <label id="l-out">Ta copie au propre</label>
+  <div id="out"><div class="empty">Ta copie apparaîtra ici, au propre, prête à copier.</div></div>
   <div id="notes"></div>
   <div id="outwarn" class="warn" hidden></div>
 </section>
@@ -259,12 +260,12 @@ async function go(){
     if (ctl.signal.aborted) return;
     const code = e && e.code; if (e && e.name === 'AbortError') return;
     render('', true);
-    show($('outwarn'), code === 'not_granted' ? 'Autorise VoiceKeeper à utiliser Claude pour réécrire tes messages.' : code === 'rate_limited' ? 'Trop de demandes d\'un coup : attends un peu et réessaie.' : 'La réécriture n\'a pas abouti. Réessaie.');
+    show($('outwarn'), code === 'not_granted' ? 'Autorise Au propre à utiliser Claude pour réécrire tes messages.' : code === 'rate_limited' ? 'Trop de demandes d\'un coup : attends un peu et réessaie.' : 'La réécriture n\'a pas abouti. Réessaie.');
   } finally { busy = false; $('go').disabled = false; }
 }
 $('go').addEventListener('click', go);
 $('in').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) go(); });
-$('reset').addEventListener('click', () => { ctl?.abort(); hist = []; lastInput = ''; $('in').value = ''; LS.set('vk-draft', ''); $('out').replaceChildren(Object.assign(document.createElement('div'), {className: 'empty', textContent: 'Ton message apparaîtra ici, prêt à copier.'})); $('notes').textContent = ''; show($('outwarn'), ''); show($('inwarn'), ''); });
+$('reset').addEventListener('click', () => { ctl?.abort(); hist = []; lastInput = ''; $('in').value = ''; LS.set('vk-draft', ''); $('out').replaceChildren(Object.assign(document.createElement('div'), {className: 'empty', textContent: 'Ta copie apparaîtra ici, au propre, prête à copier.'})); $('notes').textContent = ''; show($('outwarn'), ''); show($('inwarn'), ''); });
 
 /* --- capacités --- */
 $('go').disabled = true;
