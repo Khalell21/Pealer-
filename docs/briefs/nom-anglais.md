@@ -12,3 +12,12 @@ Pas un avis juridique. Accroches retenues par l'utilisateur, à garder : « Say 
 VoiceKeeper : voir `nom-voicekeeper.md` (à écarter).
 
 Constat : les mots anglais courts du domaine sont saturés (domaines et App Store). Rien acheté ni déposé.
+
+## Noms inventés (anti-algorithme, 2026-12-30)
+Défaut écarté : racines Vox/Voice/Scribe/Write/Echo et terminaisons -ly/-ify/-io.
+
+| Nom | Idée | Marques | App Store | Domaines | Verdict |
+|---|---|---|---|---|---|
+| Sendeau | « send » + terminaison française (bureau, gâteau) : tu envoies, et ça vient de France | aucune aux US ; WIPO phonétique : « Zennda » (ES, 9/42, en attente), « Senda » (autres classes) | rien | sendeau.app, .io, .co libres ; .com pris | le plus dégagé |
+| Pensay | pen + say, et se prononce comme « pensée » | aucune exacte ; **« PENSAI » (US, en attente, classes 9 et 42 = logiciel)** et « PINSAI » (US, 9) | rien | pensay.io, .co libres ; .com, .app pris | prudence forte : homophone d'une marque logicielle en cours |
+| Sayès | say + Seyès (le papier) | nombreuses « SAYES » dont ES classe 42 | applis « Sayes » | tous pris | à écarter |
