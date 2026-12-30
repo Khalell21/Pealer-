@@ -21,3 +21,16 @@ Défaut écarté : racines Vox/Voice/Scribe/Write/Echo et terminaisons -ly/-ify/
 | Sendeau | « send » + terminaison française (bureau, gâteau) : tu envoies, et ça vient de France | aucune aux US ; WIPO phonétique : « Zennda » (ES, 9/42, en attente), « Senda » (autres classes) | rien | sendeau.app, .io, .co libres ; .com pris | le plus dégagé |
 | Pensay | pen + say, et se prononce comme « pensée » | aucune exacte ; **« PENSAI » (US, en attente, classes 9 et 42 = logiciel)** et « PINSAI » (US, 9) | rien | pensay.io, .co libres ; .com, .app pris | prudence forte : homophone d'une marque logicielle en cours |
 | Sayès | say + Seyès (le papier) | nombreuses « SAYES » dont ES classe 42 | applis « Sayes » | tous pris | à écarter |
+
+## Autre direction : mots français que l'anglais connaît ou peut lire (2026-12-30)
+| Nom | Idée | Marques | App Store | Domaines | Verdict |
+|---|---|---|---|---|---|
+| Cyrano | celui qui écrit les lettres d'amour d'un autre | nombreuses en classes 9/42 (UE, FR, US, IN) | « Cyrano: AI Whisper Assistant », « Cyrano - Dating Assistant » | pris | à écarter |
+| Dictée | l'exercice d'école, dicter | DICTEE enregistrée UE et GB, classes 9/42 | plusieurs applis de dictée | dictee.io, getdictee.com libres | à écarter (marque UE) |
+| Unramble | défaire le bavardage | US « UNRAMBLE » déposée 2026-11 (appli vidéo, classe 9) | « Unramble », « Unrambler » | tous pris | à écarter |
+| Lettrin | de « lettrine », la belle première lettre | aucune proche | trois applis « Lettrine » sorties fin 2026 | lettrin.app libre ; .com pris | prudence : confusion d'une lettre |
+| Sayvel | say + vélin (papier d'écriture) | aucune aux US ; proches lointaines hors logiciel | rien | sayvel.app libre ; .com pris | libre, mais le sens ne se lit pas |
+| Margelo | de « marge » | proche de « Maison Margiela » ; Margelo est aussi une agence logicielle connue | rien | .com, .app pris | à écarter |
+| Encrine | de « encre » | « ENSHRINE » (US, 9/42, en attente) | rien | encrine.app libre | à écarter : se lit « endocrine » en anglais |
+
+Bilan : aucun nom de cette direction ne bat Sendeau.
