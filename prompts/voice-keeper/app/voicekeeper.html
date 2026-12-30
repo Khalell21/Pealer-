@@ -391,8 +391,7 @@ const root = document.documentElement;
 const pick = (sel, key, val) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-checked', x.dataset[key] === val));
 const setAmb = a => { root.dataset.amb = a; root.dataset.theme = a === 'nuit' ? 'dark' : 'light'; pick('[data-amb]', 'amb', a); };
 const setAcc = c => { root.dataset.acc = c; pick('[data-acc]', 'acc', c); };
-const darkNow = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-setAmb(LS.get('ap-amb') || (LS.get('ap-night') === '1' || darkNow ? 'nuit' : 'crepuscule')); setAcc(LS.get('ap-acc') || 'encre');
+setAmb(LS.get('ap-amb') || 'clair'); setAcc(LS.get('ap-acc') || 'encre');
 document.querySelectorAll('[data-amb]').forEach(x => x.addEventListener('click', () => { setAmb(x.dataset.amb); LS.set('ap-amb', x.dataset.amb); }));
 document.querySelectorAll('[data-acc]').forEach(x => x.addEventListener('click', () => { setAcc(x.dataset.acc); LS.set('ap-acc', x.dataset.acc); }));
 
